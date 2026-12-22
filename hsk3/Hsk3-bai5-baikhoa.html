@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSK3 - Bài 5: 这样的照片才好看 - Những bức ảnh như thế này mới đẹp</title>
+<style>
+:root{
+  --teal:#00897b;
+  --teal-dark:#00695c;
+  --teal-light:#e0f2f1;
+  --gold:#e8a33d;
+  --gray:#555;
+  --bg:#f5fbfa;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);
+  color:#333;
+}
+header{
+  background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dark) 100%);
+  color:#fff;
+  padding:22px 16px;
+  text-align:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.15);
+  position:relative;
+}
+.back-btn{
+  position:absolute;
+  top:14px;
+  left:14px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:rgba(255,255,255,.15);
+  color:#fff;
+  text-decoration:none;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:.85em;
+  font-weight:600;
+  border:1px solid rgba(255,255,255,.4);
+  transition:.15s;
+}
+.back-btn:hover{background:rgba(255,255,255,.28);}
+@media (max-width:600px){header{padding-top:56px;}}
+header h1{margin:0;font-size:1.5em;}
+header .sub{margin-top:6px;font-size:.95em;opacity:.92;}
+header .lesson-title{font-size:1.1em;margin-top:4px;font-weight:bold;}
+.tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  justify-content:center;
+  background:#fff;
+  padding:10px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  box-shadow:0 2px 6px rgba(0,0,0,.08);
+}
+.tab-btn{
+  border:2px solid var(--teal);
+  background:#fff;
+  color:var(--teal);
+  padding:8px 14px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:.85em;
+  font-weight:600;
+  transition:.15s;
+  white-space:nowrap;
+}
+.tab-btn:hover{background:var(--teal-light);}
+.tab-btn.active{background:var(--teal);color:#fff;}
+.container{max-width:900px;margin:0 auto;padding:18px 14px 60px;}
+.panel{display:none;animation:fade .25s;}
+.panel.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.part-header{
+  background:var(--teal-light);
+  border-left:5px solid var(--teal);
+  padding:12px 16px;
+  border-radius:8px;
+  margin-bottom:16px;
+}
+.part-header h2{margin:0;color:var(--teal-dark);font-size:1.15em;}
+.pic-wrap{
+  text-align:center;
+  margin:14px 0;
+  background:#fff;
+  border:1px solid #dcefec;
+  border-radius:10px;
+  padding:8px;
+}
+.pic-wrap img{max-width:100%;border-radius:6px;}
+.audio-box{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  background:#fff;
+  border:1px dashed var(--gold);
+  border-radius:8px;
+  padding:10px 14px;
+  margin:8px 0 16px;
+  font-size:.85em;
+}
+.audio-missing{color:#b26a00;font-style:italic;}
+.player-row{display:flex;align-items:center;gap:10px;}
+.player-btn{
+  border:none;
+  background:var(--teal);
+  color:#fff;
+  width:36px;height:36px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:1em;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  transition:.15s;
+}
+.player-btn:hover{background:var(--teal-dark);}
+.player-btn.replay-btn{
+  background:#fff;
+  color:var(--teal);
+  border:2px solid var(--teal);
+  width:32px;height:32px;
+  font-size:.95em;
+}
+.player-btn.replay-btn:hover{background:var(--teal-light);}
+.seek-bar{
+  flex:1;
+  height:6px;
+  accent-color:var(--teal);
+  cursor:pointer;
+}
+.time-display{
+  font-size:.85em;
+  color:var(--gray);
+  white-space:nowrap;
+  min-width:78px;
+  text-align:right;
+}
+.dialogue-card{
+  background:#fff;
+  border-radius:10px;
+  padding:16px 18px;
+  margin-bottom:14px;
+  box-shadow:0 1px 4px rgba(0,0,0,.08);
+  border:1px solid #dcefec;
+}
+.line{
+  margin-bottom:12px;
+  font-size:1.05em;
+  line-height:1.7;
+}
+.line:last-child{margin-bottom:0;}
+.spk{font-weight:bold;margin-right:4px;}
+.spk-baijiayue{color:#2f6fed;}
+.spk-wangyixue{color:#c0392b;}
+.spk-anni{color:#8e44ad;}
+.spk-chentianzhong{color:#d68910;}
+.spk-liuyeye{color:#795548;}
+.spk-liuming{color:#795548;}
+.spk-liwen{color:#d68910;}
+.spk-narrator{color:var(--teal-dark);}
+.passage-text{
+  font-size:1.05em;
+  line-height:1.9;
+}
+.pinyin{
+  display:none;
+  color:var(--gray);
+  font-size:.88em;
+  margin-top:2px;
+  font-style:italic;
+}
+body.show-pinyin .pinyin{display:block;}
+.passage-pinyin{
+  display:none;
+  color:var(--gray);
+  font-size:.92em;
+  font-style:italic;
+  line-height:1.7;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px dashed #dcefec;
+}
+body.show-pinyin .passage-pinyin{display:block;}
+.vi-text{
+  display:none;
+  color:#2f6f5e;
+  font-size:.92em;
+  margin-top:2px;
+}
+body.show-vi .vi-text{display:block;}
+.passage-vi{
+  display:none;
+  color:#2f6f5e;
+  font-size:.95em;
+  line-height:1.7;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px dashed #dcefec;
+}
+body.show-vi .passage-vi{display:block;}
+body.hide-hanzi .hanzi-text{display:none;}
+.pinyin-toggle-bar{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  padding:8px 10px 0;
+}
+.pinyin-toggle-btn{
+  border:2px solid var(--gold);
+  background:#fff;
+  color:#b26a00;
+  padding:6px 16px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:.85em;
+  font-weight:600;
+  transition:.15s;
+}
+.pinyin-toggle-btn:hover{background:#fff7ea;}
+.pinyin-toggle-btn.active{background:var(--gold);color:#fff;}
+.disclaimer-note{
+  max-width:900px;
+  margin:8px auto 0;
+  padding:8px 16px;
+  font-size:.82em;
+  color:#b26a00;
+  text-align:center;
+  line-height:1.5;
+}
+.scene-note{
+  margin:0 0 14px;
+  padding:12px 18px;
+  background:var(--teal-light);
+  border-left:5px solid var(--teal);
+  border-radius:8px;
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+}
+.scene-note .pin{font-size:1.1em;line-height:1.6;flex-shrink:0;}
+.scene-note .scene-text{font-size:1em;line-height:1.7;}
+.scene-note .scene-hanzi{color:var(--teal-dark);font-weight:600;}
+.scene-note .scene-vi{color:#2f6f5e;font-size:.92em;margin-top:4px;}
+footer{text-align:center;padding:16px;color:#aaa;font-size:.8em;}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html#HSK3" class="back-btn">← Quay lại HSK3</a>
+  <div><span style="display:inline-block;background:#fff;color:var(--teal);border-radius:50%;width:34px;height:34px;line-height:34px;text-align:center;font-weight:bold;margin-right:6px;">汉</span><b>Tiếng Trung Halaoshi</b></div>
+  <h1>HSK3 - Bài 5</h1>
+  <div class="lesson-title">这样的照片才好看<br>Những bức ảnh như thế này mới đẹp</div>
+  <div class="sub">Nghe bài khóa (听课文) — 4 bài khóa</div>
+</header>
+
+<div class="tabs" id="tabBar"></div>
+<div class="pinyin-toggle-bar">
+  <button class="pinyin-toggle-btn" id="pinyinToggleBtn">👁 Hiện pinyin</button>
+  <button class="pinyin-toggle-btn" id="hanziToggleBtn">🙈 Ẩn chữ Hán</button>
+  <button class="pinyin-toggle-btn" id="viToggleBtn">👁 Hiện nghĩa</button>
+</div>
+<div class="disclaimer-note">⚠️ Phần pinyin và nghĩa tiếng Việt chỉ mang tính tham khảo, học sinh cần tự đối chiếu với giáo trình chuẩn HSK3.</div>
+<div class="disclaimer-note">⚠️ Nên mở file này bằng trình duyệt web (Chrome, Safari...) để phần nghe hoạt động đầy đủ; mở qua Zalo/Messenger/Facebook có thể bị lỗi không phát được âm thanh.</div>
+<div class="container" id="panelHost"></div>
+
+<footer>Tiếng Trung Halaoshi · Tài liệu luyện tập nội bộ</footer>
+
+<script>
+/* ============ DATA ============ */
+/* Audio: file mp3 đặt cùng thư mục */
+const texts = [
+ {
+  "id": "t1",
+  "tab": "课文1",
+  "title": "课文1：",
+  "titleVi": "Bài khoá 1",
+  "audio": "Hsk3-bai5-baikhoa-filenghe1.mp3",
+  "scene": "在街上，白家月和李文边散步边聊天儿。",
+  "sceneVi": "Bạch Gia Nguyệt và Lý Văn vừa đi dạo vừa trò chuyện trên đường phố.",
+  "lines": [
+   {
+    "spk": "白家月",
+    "cls": "spk-baijiayue",
+    "hanzi": "这个星期总是阴天，今天终于晴了。",
+    "pinyin": "Zhège xīngqī zǒngshì yīntiān, jīntiān zhōngyú qíng le.",
+    "vi": "Tuần này trời cứ âm u suốt, hôm nay cuối cùng cũng nắng rồi."
+   },
+   {
+    "spk": "李文",
+    "cls": "spk-liwen",
+    "hanzi": "现在天气好得很！我们去爬山怎么样？",
+    "pinyin": "Xiànzài tiānqì hǎo de hěn! Wǒmen qù pá shān zěnmeyàng?",
+    "vi": "Giờ thời tiết đẹp lắm! Chúng mình đi leo núi nhé?"
+   },
+   {
+    "spk": "白家月",
+    "cls": "spk-baijiayue",
+    "hanzi": "好啊！又能锻炼身体，又能照好看的照片。",
+    "pinyin": "Hǎo a! Yòu néng duànliàn shēntǐ, yòu néng zhào hǎokàn de zhàopiàn.",
+    "vi": "Được đấy! Vừa được tập thể dục, vừa chụp được ảnh đẹp."
+   },
+   {
+    "spk": "李文",
+    "cls": "spk-liwen",
+    "hanzi": "那我带点儿水和吃的，咱们现在就去？",
+    "pinyin": "Nà wǒ dài diǎnr shuǐ hé chī de, zánmen xiànzài jiù qù?",
+    "vi": "Vậy mình mang theo ít nước và đồ ăn, chúng mình đi ngay bây giờ nhé?"
+   },
+   {
+    "spk": "白家月",
+    "cls": "spk-baijiayue",
+    "hanzi": "我回去穿上运动鞋，拿上大衣。要不要叫一雪姐一起去？",
+    "pinyin": "Wǒ huíqù chuānshang yùndòngxié, náshang dàyī. Yào bu yào jiào Yīxuě jiě yìqǐ qù?",
+    "vi": "Mình về đi giày thể thao và lấy áo khoác đã. Có nên rủ chị Nhất Tuyết đi cùng không?"
+   },
+   {
+    "spk": "李文",
+    "cls": "spk-liwen",
+    "hanzi": "好主意。给她打个电话吧。",
+    "pinyin": "Hǎo zhǔyi. Gěi tā dǎ ge diànhuà ba.",
+    "vi": "Ý hay đấy. Gọi điện cho chị ấy đi."
+   }
+  ]
+ },
+ {
+  "id": "t2",
+  "tab": "课文2",
+  "title": "课文2：",
+  "titleVi": "Bài khoá 2",
+  "audio": "Hsk3-bai5-baikhoa-filenghe2.mp3",
+  "scene": "在出租车上，王一雪和白家月在聊天儿。",
+  "sceneVi": "Vương Nhất Tuyết và Bạch Gia Nguyệt đang trò chuyện trên xe taxi.",
+  "lines": [
+   {
+    "spk": "白家月",
+    "cls": "spk-baijiayue",
+    "hanzi": "这些照片是谁给您照的？张张都非常好看。",
+    "pinyin": "Zhèxiē zhàopiàn shì shéi gěi nín zhào de? Zhāngzhāng dōu fēicháng hǎokàn.",
+    "vi": "Những bức ảnh này là ai chụp cho chị vậy? Tấm nào cũng rất đẹp."
+   },
+   {
+    "spk": "王一雪",
+    "cls": "spk-wangyixue",
+    "hanzi": "一飞。她对拍照一直很感兴趣，经常给我照相。",
+    "pinyin": "Yīfēi. Tā duì pāizhào yìzhí hěn gǎn xìngqù, jīngcháng gěi wǒ zhàoxiàng.",
+    "vi": "Nhất Phi đấy. Em ấy vốn rất thích chụp ảnh, hay chụp cho chị lắm."
+   },
+   {
+    "spk": "白家月",
+    "cls": "spk-baijiayue",
+    "hanzi": "我喜欢您大笑的这张，看起来很漂亮。",
+    "pinyin": "Wǒ xǐhuan nín dà xiào de zhè zhāng, kàn qǐlái hěn piàoliang.",
+    "vi": "Em thích tấm chị đang cười tươi này, trông chị rất xinh."
+   },
+   {
+    "spk": "王一雪",
+    "cls": "spk-wangyixue",
+    "hanzi": "我觉得这张有点儿难看，那时候我不知道她在给我照相。",
+    "pinyin": "Wǒ juéde zhè zhāng yǒudiǎnr nánkàn, nà shíhou wǒ bù zhīdào tā zài gěi wǒ zhàoxiàng.",
+    "vi": "Chị thấy tấm này hơi xấu, lúc đó chị không biết em ấy đang chụp mình."
+   },
+   {
+    "spk": "白家月",
+    "cls": "spk-baijiayue",
+    "hanzi": "这样的照片才好看。我也喜欢拍照，爬山的时候我给您照几张照片吧。",
+    "pinyin": "Zhèyàng de zhàopiàn cái hǎokàn. Wǒ yě xǐhuan pāizhào, pá shān de shíhou wǒ gěi nín zhào jǐ zhāng zhàopiàn ba.",
+    "vi": "Ảnh như thế này mới đẹp chứ ạ. Em cũng thích chụp ảnh, lúc leo núi để em chụp cho chị mấy tấm nhé."
+   },
+   {
+    "spk": "王一雪",
+    "cls": "spk-wangyixue",
+    "hanzi": "好，我可以比较一下你们两个谁的水平高。",
+    "pinyin": "Hǎo, wǒ kěyǐ bǐjiào yíxià nǐmen liǎng ge shéi de shuǐpíng gāo.",
+    "vi": "Được, chị có thể so xem trong hai đứa ai chụp giỏi hơn."
+   }
+  ]
+ },
+ {
+  "id": "t3",
+  "tab": "课文3",
+  "title": "课文3：",
+  "titleVi": "Bài khoá 3",
+  "audio": "Hsk3-bai5-baikhoa-filenghe3.mp3",
+  "scene": "在山上，王一雪和白家月边走边聊。",
+  "sceneVi": "Vương Nhất Tuyết và Bạch Gia Nguyệt vừa đi vừa trò chuyện ở trên núi.",
+  "lines": [
+   {
+    "spk": "王一雪",
+    "cls": "spk-wangyixue",
+    "hanzi": "家月，这里挺漂亮的，咱们在这里拍照吧。",
+    "pinyin": "Jiāyuè, zhèlǐ tǐng piàoliang de, zánmen zài zhèlǐ pāizhào ba.",
+    "vi": "Gia Nguyệt, chỗ này đẹp đấy, chị em mình chụp ảnh ở đây đi."
+   },
+   {
+    "spk": "白家月",
+    "cls": "spk-baijiayue",
+    "hanzi": "这边没有太阳，咱们去那边吧。",
+    "pinyin": "Zhèbiān méiyǒu tàiyáng, zánmen qù nàbiān ba.",
+    "vi": "Bên này không có nắng, mình sang bên kia đi ạ."
+   },
+   {
+    "spk": "王一雪",
+    "cls": "spk-wangyixue",
+    "hanzi": "好。你觉得我站在这些树中间怎么样？",
+    "pinyin": "Hǎo. Nǐ juéde wǒ zhàn zài zhèxiē shù zhōngjiān zěnmeyàng?",
+    "vi": "Được. Em thấy chị đứng giữa mấy cái cây này thì thế nào?"
+   },
+   {
+    "spk": "白家月",
+    "cls": "spk-baijiayue",
+    "hanzi": "挺好的。等一下，后边走过去两个人。",
+    "pinyin": "Tǐng hǎo de. Děng yíxià, hòubian zǒu guòqù liǎng ge rén.",
+    "vi": "Đẹp đấy ạ. Chờ một chút, phía sau có hai người đi qua."
+   },
+   {
+    "spk": "王一雪",
+    "cls": "spk-wangyixue",
+    "hanzi": "我准备好了，你照的时候告诉我。",
+    "pinyin": "Wǒ zhǔnbèi hǎo le, nǐ zhào de shíhou gàosu wǒ.",
+    "vi": "Chị sẵn sàng rồi, lúc nào chụp thì bảo chị nhé."
+   },
+   {
+    "spk": "白家月",
+    "cls": "spk-baijiayue",
+    "hanzi": "你不用看着我，想干什么都可以。",
+    "pinyin": "Nǐ búyòng kànzhe wǒ, xiǎng gàn shénme dōu kěyǐ.",
+    "vi": "Chị không cần nhìn em đâu, muốn làm gì cũng được."
+   },
+   {
+    "spk": "王一雪",
+    "cls": "spk-wangyixue",
+    "hanzi": "树上飞来了几只鸟，我就看它们吧。",
+    "pinyin": "Shù shang fēiláile jǐ zhī niǎo, wǒ jiù kàn tāmen ba.",
+    "vi": "Có mấy con chim vừa bay đến trên cây, chị ngắm chúng vậy."
+   },
+   {
+    "spk": "白家月",
+    "cls": "spk-baijiayue",
+    "hanzi": "啊，手机没电了。",
+    "pinyin": "À, shǒujī méi diàn le.",
+    "vi": "Á, điện thoại hết pin rồi."
+   }
+  ]
+ },
+ {
+  "id": "t4",
+  "tab": "课文4",
+  "title": "课文4：",
+  "titleVi": "Bài khoá 4",
+  "audio": "Hsk3-bai5-baikhoa-filenghe4.mp3",
+  "scene": "在咖啡厅里，王一雪给白家月发短信。",
+  "sceneVi": "Vương Nhất Tuyết gửi tin nhắn cho Bạch Gia Nguyệt trong quán cà phê.",
+  "passage": "家月，我收到了你的那封邮件，也看到了你给我照的照片，张张都很漂亮。我已经告诉了一飞，你的拍照水平比她高，她难过得很，哈哈。不知道你对中国的音乐有没有兴趣？我送你一张明天下午音乐会的门票。音乐会七点多结束，你听完了音乐会就来我家吃饭，尝尝我做的中国菜。你觉得怎么样？",
+  "passagePinyin": "Jiāyuè, wǒ shōudàole nǐ de nà fēng yóujiàn, yě kàndàole nǐ gěi wǒ zhào de zhàopiàn, zhāngzhāng dōu hěn piàoliang. Wǒ yǐjīng gàosule Yīfēi, nǐ de pāizhào shuǐpíng bǐ tā gāo, tā nánguò de hěn, hāhā. Bù zhīdào nǐ duì Zhōngguó de yīnyuè yǒu méiyǒu xìngqù? Wǒ sòng nǐ yì zhāng míngtiān xiàwǔ yīnyuèhuì de ménpiào. Yīnyuèhuì qī diǎn duō jiéshù, nǐ tīngwánle yīnyuèhuì jiù lái wǒ jiā chīfàn, chángchang wǒ zuò de Zhōngguó cài. Nǐ juéde zěnmeyàng?",
+  "passageVi": "Gia Nguyệt, chị đã nhận được email của em và cũng xem những bức ảnh em chụp cho chị rồi, tấm nào cũng đẹp. Chị đã bảo Nhất Phi là trình độ chụp ảnh của em cao hơn em ấy, em ấy buồn lắm, ha ha. Không biết em có hứng thú với âm nhạc Trung Quốc không? Chị tặng em một vé buổi hoà nhạc chiều mai. Buổi hoà nhạc kết thúc lúc hơn bảy giờ, nghe xong em đến nhà chị ăn cơm, nếm thử món Trung Quốc chị nấu nhé. Em thấy thế nào?"
+ }
+];
+
+/* ============ RENDER ============ */
+const nameMap = {
+  "刘明":"Liú Míng",
+  "李文":"Lǐ Wén",
+  "白家月":"Bái Jiāyuè",
+  "王一雪":"Wáng Yīxuě",
+  "安妮":"Ānnī",
+  "陈天中":"Chén Tiānzhōng",
+  "刘爷爷":"Liú yéye",
+  "白家月、安妮":"Bái Jiāyuè, Ānnī"
+};
+const nameMapVi = {
+  "刘明":"Lưu Minh",
+  "李文":"Lý Văn",
+  "白家月":"Bạch Gia Nguyệt",
+  "王一雪":"Vương Nhất Tuyết",
+  "安妮":"Annie",
+  "陈天中":"Trần Thiên Trung",
+  "刘爷爷":"Ông Lưu",
+  "白家月、安妮":"Bạch Gia Nguyệt và Annie"
+};
+const tabBar = document.getElementById('tabBar');
+const panelHost = document.getElementById('panelHost');
+
+texts.forEach((t, idx)=>{
+  const b = document.createElement('button');
+  b.className='tab-btn'+(idx===0?' active':'');
+  b.textContent=t.tab;
+  b.onclick=()=>showTab(idx);
+  tabBar.appendChild(b);
+});
+
+function renderPanel(t, idx){
+  const panel = document.createElement('div');
+  panel.className='panel'+(idx===0?' active':'');
+  panel.id='panel-'+idx;
+
+  const ph = document.createElement('div');
+  ph.className='part-header';
+  ph.innerHTML = '<h2>'+t.title+(t.titleVi ? '<span style="display:block;font-size:.78em;font-weight:600;color:var(--teal-dark);opacity:.85;margin-top:2px;">'+t.titleVi+'</span>' : '')+'</h2>';
+  panel.appendChild(ph);
+
+  if(t.scene){
+    const sn = document.createElement('div');
+    sn.className='scene-note';
+    sn.innerHTML = '<span class="pin">📍</span>'+
+      '<div class="scene-text">'+
+        '<div class="scene-hanzi hanzi-text">'+t.scene+'</div>'+
+        (t.sceneVi ? '<div class="scene-vi">'+t.sceneVi+'</div>' : '')+
+      '</div>';
+    panel.appendChild(sn);
+  }
+
+  const abox = document.createElement('div');
+  abox.className='audio-box';
+  abox.innerHTML =
+    '<div style="display:flex;align-items:center;gap:6px;">🔊 <b>Nghe bài khóa:</b></div>'+
+    '<div class="player-row">'+
+      '<button class="player-btn play-btn" title="Phát / Tạm dừng">▶</button>'+
+      '<button class="player-btn replay-btn" title="Nghe lại từ đầu">⟲</button>'+
+      '<input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1">'+
+      '<span class="time-display">0:00 / 0:00</span>'+
+    '</div>'+
+    '<audio style="display:none" src="'+t.audio+'"></audio>'+
+    '<span class="audio-missing" style="display:none;">Chưa có file âm thanh ('+t.audio+')</span>';
+  panel.appendChild(abox);
+  initAudioPlayer(abox);
+
+  const card = document.createElement('div');
+  card.className='dialogue-card';
+
+  if(t.lines){
+    t.lines.forEach(l=>{
+      const div = document.createElement('div');
+      div.className='line';
+      const namePinyinPrefix = nameMap[l.spk] ? nameMap[l.spk]+'： ' : '';
+      const nameViPrefix = nameMapVi[l.spk] ? nameMapVi[l.spk]+'： ' : '';
+      div.innerHTML = '<span class="spk hanzi-text '+l.cls+'">'+l.spk+'：</span>'+
+        '<span class="hanzi-text">'+l.hanzi+'</span>'+
+        (l.pinyin ? '<div class="pinyin">'+namePinyinPrefix+l.pinyin+'</div>' : '')+
+        (l.vi ? '<div class="vi-text">'+nameViPrefix+l.vi+'</div>' : '');
+      card.appendChild(div);
+    });
+  } else if(t.passage){
+    const div = document.createElement('div');
+    div.className='passage-text hanzi-text';
+    div.textContent = t.passage;
+    card.appendChild(div);
+    if(t.passagePinyin){
+      const pdiv = document.createElement('div');
+      pdiv.className='passage-pinyin';
+      pdiv.textContent = t.passagePinyin;
+      card.appendChild(pdiv);
+    }
+    if(t.passageVi){
+      const vdiv = document.createElement('div');
+      vdiv.className='passage-vi';
+      vdiv.textContent = t.passageVi;
+      card.appendChild(vdiv);
+    }
+  }
+
+  panel.appendChild(card);
+  panelHost.appendChild(panel);
+}
+
+function formatTime(sec){
+  if(!isFinite(sec)) return '0:00';
+  const m = Math.floor(sec/60);
+  const s = Math.floor(sec%60).toString().padStart(2,'0');
+  return m+':'+s;
+}
+
+function initAudioPlayer(abox){
+  const audio = abox.querySelector('audio');
+  const playBtn = abox.querySelector('.play-btn');
+  const replayBtn = abox.querySelector('.replay-btn');
+  const seekBar = abox.querySelector('.seek-bar');
+  const timeDisplay = abox.querySelector('.time-display');
+  const missing = abox.querySelector('.audio-missing');
+  let seeking = false;
+
+  audio.addEventListener('error', ()=>{
+    missing.style.display='inline';
+    abox.querySelector('.player-row').style.display='none';
+  });
+
+  audio.addEventListener('loadedmetadata', ()=>{
+    seekBar.max = audio.duration || 0;
+    timeDisplay.textContent = formatTime(audio.currentTime)+' / '+formatTime(audio.duration);
+  });
+
+  audio.addEventListener('timeupdate', ()=>{
+    if(!seeking){
+      seekBar.value = audio.currentTime;
+      timeDisplay.textContent = formatTime(audio.currentTime)+' / '+formatTime(audio.duration);
+    }
+  });
+
+  audio.addEventListener('ended', ()=>{
+    playBtn.textContent = '▶';
+  });
+
+  playBtn.onclick = ()=>{
+    if(audio.paused){
+      audio.play();
+      playBtn.textContent = '⏸';
+    } else {
+      audio.pause();
+      playBtn.textContent = '▶';
+    }
+  };
+
+  replayBtn.onclick = ()=>{
+    audio.currentTime = 0;
+    audio.play();
+    playBtn.textContent = '⏸';
+  };
+
+  seekBar.addEventListener('input', ()=>{
+    seeking = true;
+    timeDisplay.textContent = formatTime(seekBar.value)+' / '+formatTime(audio.duration);
+  });
+  seekBar.addEventListener('change', ()=>{
+    audio.currentTime = seekBar.value;
+    seeking = false;
+  });
+}
+
+texts.forEach((t,idx)=>renderPanel(t, idx));
+
+function showTab(idx){
+  document.querySelectorAll('audio').forEach(a=>{ if(!a.paused){ a.pause(); } });
+  document.querySelectorAll('.play-btn').forEach(b=>b.textContent='▶');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+idx).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active', i===idx));
+}
+
+showTab(0);
+
+/* ============ TOGGLE PINYIN / HÁN TỰ / NGHĨA (mặc định: hiện Hán, ẩn pinyin, ẩn nghĩa) ============ */
+const pinyinToggleBtn = document.getElementById('pinyinToggleBtn');
+const hanziToggleBtn = document.getElementById('hanziToggleBtn');
+const viToggleBtn = document.getElementById('viToggleBtn');
+
+let pinyinShown = false;
+let hanziShown = true;
+let viShown = false;
+
+function applyPinyinVisibility(){
+  const lineDisplay = pinyinShown ? 'block' : 'none';
+  document.querySelectorAll('.pinyin, .passage-pinyin').forEach(el=>{ el.style.display = lineDisplay; });
+  pinyinToggleBtn.textContent = pinyinShown ? '🙈 Ẩn pinyin' : '👁 Hiện pinyin';
+  pinyinToggleBtn.classList.toggle('active', pinyinShown);
+}
+
+function applyHanziVisibility(){
+  document.querySelectorAll('.hanzi-text').forEach(el=>{
+    el.style.display = hanziShown ? (el.tagName === 'SPAN' ? 'inline' : 'block') : 'none';
+  });
+  hanziToggleBtn.textContent = hanziShown ? '🙈 Ẩn chữ Hán' : '👁 Hiện chữ Hán';
+  hanziToggleBtn.classList.toggle('active', !hanziShown);
+}
+
+function applyViVisibility(){
+  const display = viShown ? 'block' : 'none';
+  document.querySelectorAll('.vi-text, .passage-vi').forEach(el=>{ el.style.display = display; });
+  viToggleBtn.textContent = viShown ? '🙈 Ẩn nghĩa' : '👁 Hiện nghĩa';
+  viToggleBtn.classList.toggle('active', viShown);
+}
+
+pinyinToggleBtn.onclick = ()=>{ pinyinShown = !pinyinShown; applyPinyinVisibility(); };
+hanziToggleBtn.onclick = ()=>{ hanziShown = !hanziShown; applyHanziVisibility(); };
+viToggleBtn.onclick = ()=>{ viShown = !viShown; applyViVisibility(); };
+
+applyPinyinVisibility();
+applyHanziVisibility();
+applyViVisibility();
+</script>
+</body>
+</html>
