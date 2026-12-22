@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HSK2 - Bài 6: Chúc mừng sinh nhật Tiểu Tuyết!</title>
+<title>HSK2 - Bài 6: 小雪，生日快乐！ - Chúc mừng sinh nhật Tiểu Tuyết!</title>
 <style>
 :root{
   --teal:#00897b;
@@ -260,7 +260,7 @@ footer{text-align:center;padding:16px;color:#aaa;font-size:.8em;}
   <a href="../../index.html#HSK2" class="back-btn">← Quay lại HSK2</a>
   <div><span style="display:inline-block;background:#fff;color:var(--teal);border-radius:50%;width:34px;height:34px;line-height:34px;text-align:center;font-weight:bold;margin-right:6px;">汉</span><b>Tiếng Trung Halaoshi</b></div>
   <h1>HSK2 - Bài 6</h1>
-  <div class="lesson-title">Chúc mừng sinh nhật Tiểu Tuyết!</div>
+  <div class="lesson-title">小雪，生日快乐！<br>Chúc mừng sinh nhật Tiểu Tuyết!</div>
   <div class="sub">Nghe bài khóa (听课文) — 4 bài khóa</div>
 </header>
 
@@ -294,7 +294,7 @@ const texts = [
     sceneVi:"Lưu Minh và Vương Nhất Tuyết đang trò chuyện ở trong nhà.",
     lines:[
       {spk:"王一雪", cls:"spk-wangyixue", hanzi:"明天就是女儿的生日了。", pinyin:"Míngtiān jiù shì nǚ'ér de shēngrì le.", vi:"Ngày mai là sinh nhật con gái rồi."},
-      {spk:"刘明", cls:"spk-liuming", hanzi:"你不说，我还真忘了。我们给她准备了个什么礼物呢？", pinyin:"Nǐ bù shuō, wǒ hái zhēn wàng le. Wǒmen gěi tā zhǔnbèi le ge shénme lǐwù ne?", vi:"Nếu em không nhắc thì anh đã quên mất rồi. Chúng ta nên chuẩn bị quà gì cho con nhỉ?"},
+      {spk:"刘明", cls:"spk-liuming", hanzi:"你不说，我还真忘了。我们给她准备个什么礼物呢？", pinyin:"Nǐ bù shuō, wǒ hái zhēn wàng le. Wǒmen gěi tā zhǔnbèi ge shénme lǐwù ne?", vi:"Nếu em không nhắc thì anh đã quên mất rồi. Chúng ta nên chuẩn bị quà gì cho con nhỉ?"},
       {spk:"王一雪", cls:"spk-wangyixue", hanzi:"她喜欢画画，你觉得画笔怎么样？", pinyin:"Tā xǐhuan huà huà, nǐ juéde huàbǐ zěnmeyàng?", vi:"Con thích vẽ tranh. Anh thấy tặng con bút vẽ màu có được không?"},
       {spk:"刘明", cls:"spk-liuming", hanzi:"就送画笔吧！", pinyin:"Jiù sòng huàbǐ ba!", vi:"Thế thì tặng bút màu nhé!"},
       {spk:"王一雪", cls:"spk-wangyixue", hanzi:"那我明天上午就去买。", pinyin:"Nà wǒ míngtiān shàngwǔ jiù qù mǎi.", vi:"Vậy thì sáng mai em sẽ đi mua."},
@@ -312,11 +312,11 @@ const texts = [
       {spk:"刘明", cls:"spk-liuming", hanzi:"小雪，生日快乐！", pinyin:"Xiǎoxuě, shēngrì kuàilè!", vi:"Chúc mừng sinh nhật Tiểu Tuyết!"},
       {spk:"刘小明", cls:"spk-liuxiaoming", hanzi:"姐姐，生日快乐！", pinyin:"Jiějie, shēngrì kuàilè!", vi:"Chúc mừng sinh nhật chị!"},
       {spk:"王一雪", cls:"spk-wangyixue", hanzi:"小雪，这是爸爸、妈妈送你的礼物。", pinyin:"Xiǎoxuě, zhè shì bàba, māma sòng nǐ de lǐwù.", vi:"Tiểu Tuyết, đây là quà bố mẹ tặng con."},
-      {spk:"刘明", cls:"spk-liuming", hanzi:"你打开看看喜欢不喜欢。", pinyin:"Nǐ dǎkāi kànkan xǐhuan bu xǐhuan.", vi:"Con mở ra xem thích không."},
+      {spk:"刘明", cls:"spk-liuming", hanzi:"你打开看看喜欢不喜欢。", pinyin:"Nǐ dǎkāi kànkan xǐhuan bu xǐhuan.", vi:"Con mở ra xem có thích không."},
       {spk:"刘小雪", cls:"spk-liuxiaoxue", hanzi:"画笔！我很喜欢！", pinyin:"Huàbǐ! Wǒ hěn xǐhuan!", vi:"Bút vẽ à, con rất thích ạ!"},
       {spk:"王一雪", cls:"spk-wangyixue", hanzi:"那你想画点儿什么？", pinyin:"Nà nǐ xiǎng huà diǎnr shénme?", vi:"Thế con muốn vẽ gì đây?"},
-      {spk:"刘小雪", cls:"spk-liuxiaoxue", hanzi:"画我们的家！有爸爸、妈妈、弟弟、还有黑色的狗、白色的猫什么的。", pinyin:"Huà wǒmen de jiā! Yǒu bàba, māma, dìdi, hái yǒu hēisè de gǒu, báisè de māo shénmede.", vi:"Vẽ cả gia đình mình. Có bố, mẹ, em trai, có thêm con chó màu đen, con mèo màu trắng..."},
-      {spk:"刘小明", cls:"spk-liuxiaoming", hanzi:"那我要画一个穿白色衣服的姐姐。", pinyin:"Nà wǒ yào huà yí ge chuān báisè yīfu de jiějie.", vi:"Vậy em muốn vẽ một chị mặc quần áo màu trắng."}
+      {spk:"刘小雪", cls:"spk-liuxiaoxue", hanzi:"画我们的家！有爸爸、妈妈、弟弟，还有黑色的狗，白色的猫什么的。", pinyin:"Huà wǒmen de jiā! Yǒu bàba, māma, dìdi, hái yǒu hēisè de gǒu, báisè de māo shénmede.", vi:"Vẽ cả gia đình mình. Có bố, mẹ, em trai, có thêm con chó màu đen, con mèo màu trắng..."},
+      {spk:"刘小明", cls:"spk-liuxiaoming", hanzi:"那我要画一个穿白色衣服的姐姐。", pinyin:"Nà wǒ yào huà yí ge chuān báisè yīfu de jiějie.", vi:"Vậy em muốn vẽ một chị gái mặc quần áo màu trắng."}
     ]
   },
   {
@@ -343,9 +343,9 @@ const texts = [
     audio:AUD4,
     scene:"在房间，王一雪在写日记。",
     sceneVi:"Vương Nhất Tuyết đang viết nhật ký ở trong phòng.",
-    passage:"今天是女儿的生日。我们买了蛋糕，做了面条儿，还做了鱼啊肉啊什么的。吃完晚饭，一家人去电影院看了个电影。回家后，孩子们早早地就上床了。明天不上学，他们说要舒服地睡一觉，让我们晚点儿叫他们起床。这是很忙、很累，但很快乐的一天。",
-    passagePinyin:"Jīntiān shì nǚ'ér de shēngrì. Wǒmen mǎile dàngāo, zuòle miàntiáor, hái zuòle yú a ròu a shénmede. Chīwán wǎnfàn, yìjiārén qù diànyǐngyuàn kànle ge diànyǐng. Huí jiā hòu, háizimen zǎozǎo de jiù shàng chuáng le. Míngtiān bú shàngxué, tāmen shuō yào shūfu de shuì yí jiào, ràng wǒmen wǎn diǎnr jiào tāmen qǐchuáng. Zhè shì hěn máng, hěn lèi, dàn hěn kuàilè de yì tiān.",
-    passageVi:"Hôm nay là sinh nhật con gái. Chúng tôi đã mua chiếc bánh ga tô, nấu mì sợi, còn làm cả món như cá, thịt... Sau khi ăn tối xong, cả gia đình chúng tôi đã đi xem phim. Sau khi về nhà, bọn trẻ đi ngủ sớm. Ngày mai không phải đi học, chúng nói muốn ngủ giấc thật thoải mái, báo chúng tôi gọi chúng dậy muộn hơn một chút. Hôm nay là một ngày rất bận rộn và vất vả, nhưng cũng là một ngày rất vui."
+    passage:"今天是女儿的生日。我们买了蛋糕，做了面条儿，还做了鱼啊肉啊什么的。吃完晚饭，一家人去看了个电影。回家后，孩子们早早地就上床了。明天不上学，他们说要舒舒服服地睡一觉，让我们晚点儿叫他们起床。这是很忙、很累，但很快乐的一天。",
+    passagePinyin:"Jīntiān shì nǚ'ér de shēngrì. Wǒmen mǎile dàngāo, zuòle miàntiáor, hái zuòle yú a ròu a shénmede. Chīwán wǎnfàn, yìjiārén qù kànle ge diànyǐng. Huí jiā hòu, háizimen zǎozǎo de jiù shàng chuáng le. Míngtiān bú shàngxué, tāmen shuō yào shūshūfúfú de shuì yí jiào, ràng wǒmen wǎn diǎnr jiào tāmen qǐchuáng. Zhè shì hěn máng, hěn lèi, dàn hěn kuàilè de yì tiān.",
+    passageVi:"Hôm nay là sinh nhật con gái. Chúng tôi đã mua một chiếc bánh ga tô, nấu mì sợi, còn làm các món như cá, thịt... Sau khi ăn tối xong, cả gia đình đã đi xem phim. Sau khi về nhà, bọn trẻ đi ngủ sớm. Ngày mai không phải đi học, chúng nói muốn ngủ một giấc thoải mái, bảo chúng tôi gọi chúng dậy muộn hơn một chút. Hôm nay là một ngày rất bận rộn và rất mệt, nhưng cũng là một ngày rất vui."
   }
 ];
 
