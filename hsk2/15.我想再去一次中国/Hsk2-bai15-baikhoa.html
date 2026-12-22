@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HSK2 - Bài 15: Em muốn đi Trung Quốc một lần nữa</title>
+<title>HSK2 - Bài 15: 我想再去一次中国 - Em muốn đi Trung Quốc một lần nữa</title>
 <style>
 :root{
   --teal:#00897b;
@@ -262,6 +262,13 @@ body.hide-hanzi .hanzi-text{display:none;}
 .scene-note .scene-hanzi{color:var(--teal-dark);font-weight:600;}
 .scene-note .scene-vi{color:#2f6f5e;font-size:.92em;margin-top:4px;}
 footer{text-align:center;padding:16px;color:#aaa;font-size:.8em;}
+.gap-line{
+  text-align:center;
+  color:#b0b0b0;
+  letter-spacing:3px;
+  font-size:1.1em;
+  margin:2px 0 14px;
+}
 </style>
 </head>
 <body>
@@ -270,7 +277,7 @@ footer{text-align:center;padding:16px;color:#aaa;font-size:.8em;}
   <a href="../../index.html#HSK2" class="back-btn">← Quay lại HSK2</a>
   <div><span style="display:inline-block;background:#fff;color:var(--teal);border-radius:50%;width:34px;height:34px;line-height:34px;text-align:center;font-weight:bold;margin-right:6px;">汉</span><b>Tiếng Trung Halaoshi</b></div>
   <h1>HSK2 - Bài 15</h1>
-  <div class="lesson-title">Em muốn đi Trung Quốc một lần nữa</div>
+  <div class="lesson-title">我想再去一次中国<br>Em muốn đi Trung Quốc một lần nữa</div>
   <div class="sub">Nghe bài khóa (听课文) — 4 bài khóa</div>
 </header>
 
@@ -303,11 +310,12 @@ const texts = [
     scene:"在教室，同学们在考试。",
     sceneVi:"Các bạn học sinh đang làm bài thi ở trong lớp học.",
     lines:[
-      {spk:"王一飞", cls:"spk-wangyifei", hanzi:"考试就要开始了，请大家写上姓名，写好以后就可以做题了。", pinyin:"Kǎoshì jiù yào kāishǐ le, qǐng dàjiā xiě shàng xìngmíng, xiěhǎo yǐhòu jiù kěyǐ zuò tí le.", vi:"Sắp bắt đầu vào giờ thi rồi, mời các em viết họ tên vào, viết xong là có thể làm bài."},
+      {spk:"王一飞", cls:"spk-wangyifei", hanzi:"考试就要开始了，请大家写上姓名，写好后就可以做题了。", pinyin:"Kǎoshì jiù yào kāishǐ le, qǐng dàjiā xiě shàng xìngmíng, xiěhǎo hòu jiù kěyǐ zuò tí le.", vi:"Sắp bắt đầu vào giờ thi rồi, mời các em viết họ tên mình vào, viết xong là có thể làm bài."},
+      {gap:true},
       {spk:"白家月", cls:"spk-baijiayue", hanzi:"老师，我做完了。", pinyin:"Lǎoshī, wǒ zuòwán le.", vi:"Thưa cô, em làm xong rồi ạ."},
       {spk:"陈天中", cls:"spk-chentianzhong", hanzi:"老师，我也做完了。", pinyin:"Lǎoshī, wǒ yě zuòwán le.", vi:"Thưa cô, em cũng làm xong rồi ạ."},
-      {spk:"王一飞", cls:"spk-wangyifei", hanzi:"对了，你们考完试想去做什么？", pinyin:"Duìle, nǐmen kǎowánshì xiǎng qù zuò shénme?", vi:"Đúng rồi, thi xong các em muốn làm gì?"},
-      {spk:"白家月", cls:"spk-baijiayue", hanzi:"我很想去中国。虽然去过一次，但是很想再去一次。", pinyin:"Wǒ hěn xiǎng qù Zhōngguó. Suīrán qùguo yí cì, dànshì hěn xiǎng zài qù yí cì.", vi:"Em rất muốn đi Trung Quốc, tuy đã từng đi một lần rồi nhưng em rất muốn đi thêm một lần nữa."},
+      {spk:"王一飞", cls:"spk-wangyifei", hanzi:"……对了，你们考完试想去做什么？", pinyin:"…… Duìle, nǐmen kǎowánshì xiǎng qù zuò shénme?", vi:"Đúng rồi, thi xong các em muốn làm gì?"},
+      {spk:"白家月", cls:"spk-baijiayue", hanzi:"我很想去中国，虽然去过一次，但是很想再去一次。", pinyin:"Wǒ hěn xiǎng qù Zhōngguó, suīrán qùguo yí cì, dànshì hěn xiǎng zài qù yí cì.", vi:"Em rất muốn đi Trung Quốc, tuy đã từng đi một lần rồi nhưng em rất muốn đi thêm một lần nữa."},
       {spk:"王一飞", cls:"spk-wangyifei", hanzi:"不错，到中国后你就可以经常说中文了。", pinyin:"Búcuò, dào Zhōngguó hòu nǐ jiù kěyǐ jīngcháng shuō Zhōngwén le.", vi:"Tốt lắm, sau khi đến Trung Quốc em có thể thường xuyên nói tiếng Trung Quốc rồi."}
     ]
   },
@@ -322,11 +330,11 @@ const texts = [
       {spk:"白家月", cls:"spk-baijiayue", hanzi:"考完试了，我现在可以出国旅游了。", pinyin:"Kǎowán shì le, wǒ xiànzài kěyǐ chūguó lǚyóu le.", vi:"Thi xong rồi, bây giờ mình có thể đi du lịch nước ngoài được rồi."},
       {spk:"李文", cls:"spk-liwen", hanzi:"你要去哪儿？", pinyin:"Nǐ yào qù nǎr?", vi:"Bạn định đi đâu?"},
       {spk:"白家月", cls:"spk-baijiayue", hanzi:"我要再去一次北京。", pinyin:"Wǒ yào zài qù yí cì Běijīng.", vi:"Mình muốn đi Bắc Kinh một lần nữa."},
-      {spk:"李文", cls:"spk-liwen", hanzi:"为什么还要去北京？", pinyin:"Wèi shénme hái yào qù Běijīng?", vi:"Tại sao vẫn đi Bắc Kinh?"},
+      {spk:"李文", cls:"spk-liwen", hanzi:"为什么还去北京？", pinyin:"Wèi shénme hái qù Běijīng?", vi:"Tại sao vẫn đi Bắc Kinh?"},
       {spk:"白家月", cls:"spk-baijiayue", hanzi:"因为我想再吃一次烤鸭，再喝一次奶茶，再去北京大学看一次电影……", pinyin:"Yīnwèi wǒ xiǎng zài chī yí cì kǎoyā, zài hē yí cì nǎichá, zài qù Běijīng Dàxué kàn yí cì diànyǐng……", vi:"Vì mình muốn ăn vịt quay một lần nữa, uống trà sữa một lần nữa, muốn đến Đại học Bắc Kinh xem phim một lần nữa..."},
-      {spk:"李文", cls:"spk-liwen", hanzi:"你想做的事情很多啊！", pinyin:"Nǐ xiǎng zuò de shìqing hěn duō a!", vi:"Những việc bạn muốn làm có nhiều thật đấy!"},
-      {spk:"白家月", cls:"spk-baijiayue", hanzi:"是啊，你看，我还在网上买好颐和园的门票了呢。", pinyin:"Shì a, nǐ kàn, wǒ hái zài wǎngshang mǎihǎo Yíhéyuán de ménpiào le ne.", vi:"Đúng vậy, bạn xem, mình còn mua sẵn vé vào cổng Di Hoà Viên trên mạng đây này."},
-      {spk:"李文", cls:"spk-liwen", hanzi:"我的高中同学就在颐和园上班，可以让他给你好好介绍介绍。", pinyin:"Wǒ de gāozhōng tóngxué jiù zài Yíhéyuán shàngbān, kěyǐ ràng tā gěi nǐ hǎohǎo jièshào jièshào.", vi:"Bạn học thời phổ thông trung học của mình đang làm việc ngay tại Di Hoà Viên, có thể báo cậu ấy giới thiệu thật kỹ cho bạn."},
+      {spk:"李文", cls:"spk-liwen", hanzi:"你想做的事情很多啊！", pinyin:"Nǐ xiǎng zuò de shìqing hěn duō a!", vi:"Những việc bạn muốn làm nhiều thật đấy!"},
+      {spk:"白家月", cls:"spk-baijiayue", hanzi:"是啊，你看，我还在网上买好颐和园的门票了呢。", pinyin:"Shì a, nǐ kàn, wǒ hái zài wǎngshang mǎihǎo Yíhéyuán de ménpiào le ne.", vi:"Đúng vậy, bạn xem, mình còn mua sẵn vé vào cổng Di Hoà Viên trên mạng rồi đây này."},
+      {spk:"李文", cls:"spk-liwen", hanzi:"我的高中同学就在颐和园上班，可以让他给你好好介绍介绍。", pinyin:"Wǒ de gāozhōng tóngxué jiù zài Yíhéyuán shàngbān, kěyǐ ràng tā gěi nǐ hǎohǎo jièshào jièshào.", vi:"Bạn học thời phổ thông trung học của mình đang làm việc ngay tại Di Hoà Viên, có thể bảo cậu ấy giới thiệu thật kỹ cho bạn."},
       {spk:"白家月", cls:"spk-baijiayue", hanzi:"太好了！出门旅游，多个朋友多条路。", pinyin:"Tài hǎo le! Chūmén lǚyóu, duō ge péngyou duō tiáo lù.", vi:"Tuyệt quá! Đi du lịch, thêm một người bạn là thêm một con đường."}
     ]
   },
@@ -338,8 +346,8 @@ const texts = [
     scene:"在咖啡店，李文和白家月在聊天儿。",
     sceneVi:"Lý Văn và Bạch Gia Nguyệt đang trò chuyện ở trong quán cà phê.",
     lines:[
-      {spk:"白家月", cls:"spk-baijiayue", hanzi:"李文，你有一年没回国了吧？", pinyin:"Lǐ Wén, nǐ yǒu yì nián méi huíguó le ba?", vi:"Lý Văn, bạn có phải một năm rồi chưa về nước không?"},
-      {spk:"李文", cls:"spk-liwen", hanzi:"不到一年。我六月的时候回去过一次。", pinyin:"Bú dào yì nián. Wǒ liùyuè de shíhou huíqu guo yí cì.", vi:"Chưa đến một năm. Tháng Sáu mình có về một lần rồi."},
+      {spk:"白家月", cls:"spk-baijiayue", hanzi:"李文，你有一年没回国了吧？", pinyin:"Lǐ Wén, nǐ yǒu yì nián méi huíguó le ba?", vi:"Lý Văn, bạn cũng cả năm rồi chưa về nước lần nào nhỉ?"},
+      {spk:"李文", cls:"spk-liwen", hanzi:"不到一年。我六月的时候回去了一次。", pinyin:"Bú dào yì nián. Wǒ liùyuè de shíhou huíqùle yí cì.", vi:"Chưa đến một năm đâu. Hồi tháng Sáu mình có về một lần mà."},
       {spk:"白家月", cls:"spk-baijiayue", hanzi:"我怎么忘了？还是我送你去的机场呢。", pinyin:"Wǒ zěnme wàng le? Háishì wǒ sòng nǐ qù de jīchǎng ne.", vi:"Sao mình lại quên mất nhỉ? Chính là mình tiễn bạn ra sân bay mà."},
       {spk:"李文", cls:"spk-liwen", hanzi:"是啊。", pinyin:"Shì a.", vi:"Đúng rồi."},
       {spk:"白家月", cls:"spk-baijiayue", hanzi:"我记得你那次的机票很便宜。", pinyin:"Wǒ jìde nǐ nà cì de jīpiào hěn piányi.", vi:"Mình nhớ lần đó vé máy bay của bạn rẻ lắm."},
@@ -354,9 +362,9 @@ const texts = [
     audio:AUD4,
     scene:"在房间，李文在写日记。",
     sceneVi:"Lý Văn đang viết nhật ký ở trong phòng.",
-    passage:"我六月的时候回过一次北京，现在有半年多没回去了，我有点儿想家。就要过年了，我要回家过年。家月这次也要去北京，我们两个都是星期五的飞机。家月说我们好像小鸟，一起飞到北京，再一起飞回这里。",
-    passagePinyin:"Wǒ Liùyuè de shíhou huíguo yí cì Běijīng, xiànzài yǒu bàn nián duō méi huíqu le, wǒ yǒudiǎnr xiǎng jiā. Jiù yào guònián le, wǒ yào huí jiā guònián. Jiāyuè zhè cì yě yào qù Běijīng, wǒmen liǎng ge dōu shì Xīngqīwǔ de fēijī. Jiāyuè shuō wǒmen hǎoxiàng xiǎoniǎo, yìqǐ fēidào Běijīng, zài yìqǐ fēihuí zhèlǐ.",
-    passageVi:"Hồi tháng Sáu tôi từng về Bắc Kinh một lần, đến nay đã hơn nửa năm chưa về, tôi thấy hơi nhớ nhà. Năm mới sắp đến rồi, tôi phải về nhà đón Tết thôi. Lần này Gia Nguyệt cũng đi Bắc Kinh, chúng tôi đều đi chuyến bay ngày thứ Sáu. Gia Nguyệt nói chúng tôi giống như đôi chim nhỏ vậy, cùng nhau bay đến Bắc Kinh rồi lại cùng nhau bay trở về đây."
+    passage:"我六月的时候回过一次北京，现在有半年多没回去了，我有点儿想家。就要过年了，我要回家过年。家月这次也要去北京，我们都是星期五的飞机。家月说我们好像小鸟，一起飞到北京，再一起飞回这里。",
+    passagePinyin:"Wǒ Liùyuè de shíhou huíguo yí cì Běijīng, xiànzài yǒu bàn nián duō méi huíqù le, wǒ yǒudiǎnr xiǎng jiā. Jiù yào guònián le, wǒ yào huí jiā guònián. Jiāyuè zhè cì yě yào qù Běijīng, wǒmen dōu shì Xīngqīwǔ de fēijī. Jiāyuè shuō wǒmen hǎoxiàng xiǎoniǎo, yìqǐ fēidào Běijīng, zài yìqǐ fēihuí zhèlǐ.",
+    passageVi:"Hồi tháng Sáu tôi từng về Bắc Kinh một lần, đến nay đã hơn nửa năm chưa về rồi, tôi thấy hơi nhớ nhà. Năm mới sắp đến rồi, tôi phải về nhà đón Tết thôi. Lần này Gia Nguyệt cũng đi Bắc Kinh, chúng tôi đều đi chuyến bay ngày thứ Sáu. Gia Nguyệt nói chúng tôi giống như đôi chim nhỏ vậy, cùng nhau bay đến Bắc Kinh rồi lại cùng nhau bay trở về đây."
   }
 ];
 
@@ -372,7 +380,7 @@ const nameMap = {
   "刘小雪":"Liú Xiǎoxuě",
   "王一飞":"Wáng Yīfēi",
   "李文":"Lǐ Wén",
-  "杨同乐":"Yáng Tóngle",
+  "杨同乐":"Yáng Tónglè",
   "白家月、安妮":"Bái Jiāyuè, Ānnī"
 };
 const nameMapVi = {
@@ -442,6 +450,12 @@ function renderPanel(t, idx){
   if(t.lines){
     t.lines.forEach(l=>{
       const div = document.createElement('div');
+      if(l.gap){
+        div.className='gap-line';
+        div.textContent='……';
+        card.appendChild(div);
+        return;
+      }
       if(l.gap){
         div.className='gap-line';
         div.textContent='……';
