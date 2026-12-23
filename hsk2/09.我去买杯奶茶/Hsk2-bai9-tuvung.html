@@ -868,7 +868,7 @@
   <span class="stat-pill">Flashcard · Trò chơi · Ôn tập · Nét chữ</span>
 </div>
 
-<div class="disclaimer-note">⚠️ Nên mở file này bằng trình duyệt web (Chrome, Safari...) để phần nghe (phát âm từ vựng, hội thoại) hoạt động đầy đủ; mở qua Zalo/Messenger/Facebook có thể bị lỗi không phát được âm thanh.</div>
+<div class="disclaimer-note">⚠️ Nên mở file này bằng trình duyệt web (Chrome, Safari...) để phần nghe (phát âm từ vựng) hoạt động đầy đủ; mở qua Zalo/Messenger/Facebook có thể bị lỗi không phát được âm thanh.</div>
 
 <div class="legend-wrap">
   <details class="legend-box">
@@ -877,6 +877,7 @@
       <div class="legend-item"><span class="legend-abbr">đgt.</span><span class="legend-full">động từ</span></div>
       <div class="legend-item"><span class="legend-abbr">dt.</span><span class="legend-full">danh từ</span></div>
       <div class="legend-item"><span class="legend-abbr">tt.</span><span class="legend-full">tính từ</span></div>
+      <div class="legend-item"><span class="legend-abbr">đt.</span><span class="legend-full">đại từ</span></div>
       <div class="legend-item"><span class="legend-abbr">liên.</span><span class="legend-full">liên từ</span></div>
       <div class="legend-item"><span class="legend-abbr">lượng.</span><span class="legend-full">lượng từ (chỉ đơn vị)</span></div>
       <div class="legend-item"><span class="legend-abbr">số.lượng.</span><span class="legend-full">số từ + lượng từ</span></div>
@@ -905,7 +906,7 @@
       <h2>Flashcard từ vựng</h2>
       <span class="hint">Nhấn vào thẻ để lật</span>
     </div>
-    <div class="fc-counter" id="fcCounter">1 / 14</div>
+    <div class="fc-counter" id="fcCounter">1 / 13</div>
     <div class="fc-stage">
       <div class="fc-card" id="fcCard">
         <div class="fc-face front">
@@ -998,7 +999,7 @@
       <h2>Ôn tập từ vựng</h2>
       <span class="hint">Nghe phát âm, luyện viết, rồi gõ lại chữ Hán để kiểm tra trí nhớ</span>
     </div>
-    <div class="review-stats" id="reviewStats">Đã thuộc: 0 / 14</div>
+    <div class="review-stats" id="reviewStats">Đã thuộc: 0 / 13</div>
     <div class="review-topbar">
       <div class="review-timer" id="reviewTimer">⏱️ 00:00</div>
       <div class="review-score">
@@ -1058,12 +1059,12 @@
 <script>
 /* ===================== DATA (HSK2 · Bài 9 — 13 từ vựng) ===================== */
 const vocab = [
-  {hanzi:"坏", pinyin:"huài", wordClass:"tt.", hanviet:"Phôi", meaning:"Xấu, hỏng", example:{zh:"我的手机坏了。", py:"Wǒ de shǒujī huài le.", vi:"Điện thoại của tôi bị hỏng rồi."}},
+  {hanzi:"坏", pinyin:"huài", wordClass:"tt.", hanviet:"Hoại", meaning:"Xấu, hỏng", example:{zh:"我的手机坏了。", py:"Wǒ de shǒujī huài le.", vi:"Điện thoại của tôi bị hỏng rồi."}},
   {hanzi:"旁边", pinyin:"pángbiān", wordClass:"dt.", hanviet:"Bàng biên", meaning:"Bên cạnh", example:{zh:"银行就在超市旁边。", py:"Yínháng jiù zài chāoshì pángbiān.", vi:"Ngân hàng ở ngay bên cạnh siêu thị."}},
   {hanzi:"男孩儿", pinyin:"nánháir", wordClass:"dt.", hanviet:"Nam hài nhi", meaning:"Con trai, cậu bé", example:{zh:"那个男孩儿是我弟弟。", py:"Nàge nánháir shì wǒ dìdi.", vi:"Cậu bé đó là em trai của tôi."}},
-  {hanzi:"这样", pinyin:"zhèyàng", wordClass:"đại.", hanviet:"Giá dạng", meaning:"Như thế này", example:{zh:"你应该这样做。", py:"Nǐ yīnggāi zhèyàng zuò.", vi:"Bạn nên làm như thế này."}},
-  {hanzi:"个子", pinyin:"gèzi", wordClass:"dt.", hanviet:"Cá tử", meaning:"Chiều cao", example:{zh:"他的个子很高。", py:"Tā de gèzi hěn gāo.", vi:"Chiều cao của anh ấy rất cao."}},
-  {hanzi:"那么", pinyin:"nàme", wordClass:"đại.", hanviet:"Na ma", meaning:"Như thế, vậy", example:{zh:"你为什么那么忙？", py:"Nǐ wèishénme nàme máng?", vi:"Sao bạn lại bận như vậy?"}},
+  {hanzi:"这样", pinyin:"zhèyàng", wordClass:"đt.", hanviet:"Giá dạng", meaning:"Như thế này", example:{zh:"你应该这样做。", py:"Nǐ yīnggāi zhèyàng zuò.", vi:"Bạn nên làm như thế này."}},
+  {hanzi:"个子", pinyin:"gèzi", wordClass:"dt.", hanviet:"Cá tử", meaning:"Chiều cao", example:{zh:"他的个子很高。", py:"Tā de gèzi hěn gāo.", vi:"Anh ấy dáng người rất cao."}},
+  {hanzi:"那么", pinyin:"nàme", wordClass:"đt.", hanviet:"Na ma", meaning:"Như thế, vậy", example:{zh:"你为什么那么忙？", py:"Nǐ wèishénme nàme máng?", vi:"Sao bạn lại bận như vậy?"}},
   {hanzi:"高", pinyin:"gāo", wordClass:"tt.", hanviet:"Cao", meaning:"Cao", example:{zh:"这栋楼很高。", py:"Zhè dòng lóu hěn gāo.", vi:"Tòa nhà này rất cao."}},
   {hanzi:"门口", pinyin:"ménkǒu", wordClass:"dt.", hanviet:"Môn khẩu", meaning:"Cửa ra vào, cổng", example:{zh:"我们在门口等你。", py:"Wǒmen zài ménkǒu děng nǐ.", vi:"Chúng tôi đợi bạn ở cửa ra vào."}},
   {hanzi:"咖啡", pinyin:"kāfēi", wordClass:"dt.", hanviet:"Cà phê", meaning:"Cà phê", example:{zh:"我每天早上都喝咖啡。", py:"Wǒ měitiān zǎoshang dōu hē kāfēi.", vi:"Mỗi sáng tôi đều uống cà phê."}},
@@ -1080,25 +1081,28 @@ const masteredState = new Array(vocab.length).fill(null);
 
 /* ===================== BỘ THỦ (RADICAL) ===================== */
 const radicalMap = {
-  '生': {radical:'生', name:'Bộ Sinh'},
-  '日': {radical:'日', name:'Bộ Nhật'},
-  '忘': {radical:'心', name:'Bộ Tâm'},
-  '画': {radical:'田', name:'Bộ Điền'},
-  '笔': {radical:'竹', name:'Bộ Trúc'},
-  '蛋': {radical:'虫', name:'Bộ Trùng'},
-  '糕': {radical:'米', name:'Bộ Mễ'},
-  '快': {radical:'忄', name:'Bộ Tâm (忄)'},
-  '乐': {radical:'丿', name:'Bộ Miệt (丿)'},
-  '打': {radical:'扌', name:'Bộ Thủ (扌)'},
-  '开': {radical:'一', name:'Bộ Nhất'},
-  '长': {radical:'长', name:'Bộ Trường'},
-  '鱼': {radical:'鱼', name:'Bộ Ngư'},
-  '肉': {radical:'肉', name:'Bộ Nhục'},
-  '过': {radical:'辶', name:'Bộ Sước (辵)'},
-  '地': {radical:'土', name:'Bộ Thổ'},
-  '床': {radical:'广', name:'Bộ Nghiễm (广)'},
-  '舒': {radical:'舌', name:'Bộ Thiệt'},
-  '服': {radical:'月', name:'Bộ Nguyệt'}
+  '坏': {radical:'土', name:'Bộ Thổ'},
+  '旁': {radical:'方', name:'Bộ Phương'},
+  '边': {radical:'辶', name:'Bộ Sước (辵)'},
+  '男': {radical:'田', name:'Bộ Điền'},
+  '孩': {radical:'子', name:'Bộ Tử'},
+  '儿': {radical:'儿', name:'Bộ Nhân (儿)'},
+  '这': {radical:'辶', name:'Bộ Sước (辵)'},
+  '样': {radical:'木', name:'Bộ Mộc'},
+  '个': {radical:'人', name:'Bộ Nhân'},
+  '子': {radical:'子', name:'Bộ Tử'},
+  '那': {radical:'阝', name:'Bộ Ấp (阝)'},
+  '么': {radical:'丿', name:'Bộ Phiệt (丿)'},
+  '高': {radical:'高', name:'Bộ Cao'},
+  '门': {radical:'门', name:'Bộ Môn'},
+  '口': {radical:'口', name:'Bộ Khẩu'},
+  '咖': {radical:'口', name:'Bộ Khẩu'},
+  '啡': {radical:'口', name:'Bộ Khẩu'},
+  '离': {radical:'亠', name:'Bộ Đầu (亠)'},
+  '近': {radical:'辶', name:'Bộ Sước (辵)'},
+  '走': {radical:'走', name:'Bộ Tẩu'},
+  '路': {radical:'足', name:'Bộ Túc'},
+  '周': {radical:'口', name:'Bộ Khẩu'}
 };
 function getRadicalsForWord(word){
   const seen = [];
@@ -1384,7 +1388,7 @@ function initMCQGame(){
     qi++;
     if(qi >= LEN){
       bar.style.width = '100%';
-      showGameResult(score + ' / ' + LEN + ' câu đúng', 'Trắc nghiệm 4 đáp án · ' + GAME_TITLES.mcq);
+      showGameResult(score + ' / ' + LEN + ' câu đúng', GAME_TITLES.mcq);
       return;
     }
     renderQ();
