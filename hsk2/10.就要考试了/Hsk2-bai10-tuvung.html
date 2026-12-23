@@ -868,7 +868,7 @@
   <span class="stat-pill">Flashcard · Trò chơi · Ôn tập · Nét chữ</span>
 </div>
 
-<div class="disclaimer-note">⚠️ Nên mở file này bằng trình duyệt web (Chrome, Safari...) để phần nghe (phát âm từ vựng, hội thoại) hoạt động đầy đủ; mở qua Zalo/Messenger/Facebook có thể bị lỗi không phát được âm thanh.</div>
+<div class="disclaimer-note">⚠️ Nên mở file này bằng trình duyệt web (Chrome, Safari...) để phần nghe (phát âm từ vựng) hoạt động đầy đủ; mở qua Zalo/Messenger/Facebook có thể bị lỗi không phát được âm thanh.</div>
 
 <div class="legend-wrap">
   <details class="legend-box">
@@ -1385,7 +1385,7 @@ function initMCQGame(){
     qi++;
     if(qi >= LEN){
       bar.style.width = '100%';
-      showGameResult(score + ' / ' + LEN + ' câu đúng', 'Trắc nghiệm 4 đáp án · ' + GAME_TITLES.mcq);
+      showGameResult(score + ' / ' + LEN + ' câu đúng', GAME_TITLES.mcq);
       return;
     }
     renderQ();
