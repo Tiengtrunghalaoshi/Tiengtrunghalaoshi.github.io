@@ -35,7 +35,7 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
 
 /* HERO */
 .hero{
-  background:linear-gradient(135deg,#0F766E 0%,#0D9488 40%,#115E59 100%);
+  background:linear-gradient(135deg,#6D28D9 0%,#7C3AED 40%,#4C1D95 100%);
   padding:28px 20px 80px;
   position:relative;overflow:hidden;
   text-align:center;
@@ -46,7 +46,7 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
 }
 .hero::after{
   content:'';position:absolute;inset:0;
-  background: radial-gradient(ellipse at 80% 20%, rgba(233,213,255,0.14) 0%, transparent 60%);
+  background: radial-gradient(ellipse at 80% 20%, rgba(255,237,213,0.16) 0%, transparent 60%);
 }
 .hero-float{position:absolute;font-size:80px;opacity:.08;top:-10px;right:-10px;line-height:1}
 .hero-float2{position:absolute;font-size:50px;opacity:.07;bottom:10px;left:10px;line-height:1}
@@ -87,7 +87,7 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
 .timer-display{
   font-size:20px;font-weight:800;color:var(--text);
   font-variant-numeric:tabular-nums;letter-spacing:.04em;
-  background:linear-gradient(135deg,#0F766E,#115E59);
+  background:linear-gradient(135deg,#6D28D9,#4C1D95);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
 }
 .timer-right{display:flex;gap:8px}
@@ -104,7 +104,7 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
 .prog-wrap{padding:10px 20px 0;max-width:760px;margin:0 auto}
 .prog-row{display:flex;align-items:center;gap:10px;margin-bottom:0}
 .prog-track{flex:1;height:8px;background:rgba(0,0,0,.07);border-radius:4px;overflow:hidden}
-.prog-fill{height:8px;background:linear-gradient(90deg,#0F766E,#115E59);border-radius:4px;transition:width .5s cubic-bezier(.34,1.56,.64,1)}
+.prog-fill{height:8px;background:linear-gradient(90deg,#6D28D9,#4C1D95);border-radius:4px;transition:width .5s cubic-bezier(.34,1.56,.64,1)}
 .disclaimer-note{
   max-width:900px;
   margin:0 auto 14px;
@@ -136,7 +136,7 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
 .tab-btn:hover{border-color:var(--td);color:var(--td);background:var(--tc)}
 .tab-btn.active{background:var(--td);border-color:var(--td);color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.15);}
 .tab-btn.active .tab-dot{background:rgba(255,255,255,.6);transform:scale(1.3)}
-.tab-btn[data-tab="vocab"]{--tc:#CCFBF1;--td:#0F766E}
+.tab-btn[data-tab="vocab"]{--tc:#EDE9FE;--td:#6D28D9}
 .tab-btn[data-tab="p1"]   {--tc:#CCFBF1;--td:#0D9488}
 .tab-btn[data-tab="p2"]   {--tc:#AEDFF7;--td:#3797CC}
 .tab-btn[data-tab="p3"]   {--tc:#FFF9DB;--td:#D97706}
@@ -181,25 +181,25 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
 .flip-inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d;}
 .flip-card.flipped .flip-inner{transform:rotateY(180deg)}
 .flip-front,.flip-back{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 10px;box-shadow:0 3px 14px rgba(0,0,0,.08);border:2px solid transparent;}
-.flip-front{background:#fff;border-color:#99F6E4;gap:6px}
+.flip-front{background:#fff;border-color:#DDD6FE;gap:6px}
 .flip-card:nth-child(3n+2) .flip-front{border-color:#D8B4FE}
 .flip-card:nth-child(3n) .flip-front{border-color:#FBBF24}
 .flip-card:nth-child(4n) .flip-front{border-color:#D4BCFF}
 .flip-front .fc-emoji{font-size:30px;line-height:1;margin-bottom:4px}
-.flip-front .fc-zh{font-size:20px;font-weight:700;font-family:'Noto Serif SC',serif;color:#0F766E;line-height:1.1}
-.flip-front .fc-hint{font-size:10px;color:var(--text2);font-weight:600;margin-top:6px;background:#CCFBF1;border-radius:20px;padding:2px 9px;letter-spacing:.03em;}
-.flip-back{background:linear-gradient(135deg,#0F766E,#115E59);transform:rotateY(180deg);gap:5px;border-color:transparent}
+.flip-front .fc-zh{font-size:20px;font-weight:700;font-family:'Noto Serif SC',serif;color:#6D28D9;line-height:1.1}
+.flip-front .fc-hint{font-size:10px;color:var(--text2);font-weight:600;margin-top:6px;background:#EDE9FE;border-radius:20px;padding:2px 9px;letter-spacing:.03em;}
+.flip-back{background:linear-gradient(135deg,#6D28D9,#4C1D95);transform:rotateY(180deg);gap:5px;border-color:transparent}
 .flip-back .fc-py{font-size:15px;font-weight:800;color:#fff;letter-spacing:.03em;text-align:center;line-height:1.3}
 .flip-back .fc-vn{font-size:13px;font-weight:700;color:rgba(255,255,255,.85);text-align:center;margin-top:2px}
 .flip-back .fc-zh-sm{font-size:17px;font-weight:700;font-family:'Noto Serif SC',serif;color:rgba(255,255,255,.5);margin-bottom:2px}
-.flip-back .fc-pos{font-size:10px;font-weight:700;color:#0F766E;background:#CCFBF1;border-radius:20px;padding:1px 9px;letter-spacing:.03em;margin-top:3px}
+.flip-back .fc-pos{font-size:10px;font-weight:700;color:#6D28D9;background:#EDE9FE;border-radius:20px;padding:1px 9px;letter-spacing:.03em;margin-top:3px}
 .fc-speak-btn{margin-top:8px;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.4);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:800;color:#fff;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s;display:flex;align-items:center;gap:5px;}
 .fc-speak-btn:hover{background:rgba(255,255,255,.35);transform:scale(1.05)}
 .fc-speak-btn.speaking{background:rgba(255,255,255,.4);animation:pulse .5s ease infinite}
 .vocab-controls{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
-.vc-ctrl-btn{padding:7px 15px;border-radius:20px;border:2px solid #99F6E4;background:#fff;color:#0F766E;font-size:12px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s;display:flex;align-items:center;gap:5px;}
-.vc-ctrl-btn:hover{background:#CCFBF1}
-.vc-progress{margin-left:auto;font-size:12px;font-weight:800;color:var(--text2);background:#CCFBF1;border-radius:20px;padding:5px 12px;}
+.vc-ctrl-btn{padding:7px 15px;border-radius:20px;border:2px solid #DDD6FE;background:#fff;color:#6D28D9;font-size:12px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s;display:flex;align-items:center;gap:5px;}
+.vc-ctrl-btn:hover{background:#EDE9FE}
+.vc-progress{margin-left:auto;font-size:12px;font-weight:800;color:var(--text2);background:#EDE9FE;border-radius:20px;padding:5px 12px;}
 
 /* Q CARDS */
 .q-card{background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:12px;box-shadow:0 2px 12px rgba(0,0,0,.05);border-left:4px solid var(--card-accent,#99F6E4);animation:panelIn .3s ease both;}
@@ -211,7 +211,7 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
 .opt:hover{background:#CCFBF1;border-color:#99F6E4}
 .opt.sel{background:#99F6E4;border-color:#0F766E;color:#115E59}
 .opt.ok{background:#CCFBF1;border-color:#0F766E;color:#115E59;animation:pop .3s ease}
-.opt.no{background:#CCFBF1;border-color:#0F766E;color:#115E59;animation:shake .3s ease}
+.opt.no{background:#FEE2E2;border-color:#DC2626;color:#991B1B;animation:shake .3s ease}
 .opt-lbl{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;background:rgba(0,0,0,.06);}
 .chk-btn{margin-top:12px;padding:8px 18px;font-size:13px;font-weight:700;border-radius:10px;border:2px solid #0F766E;background:transparent;color:#0F766E;cursor:pointer;transition:all .15s;font-family:'Nunito',sans-serif;}
 .chk-btn:hover{background:#CCFBF1}
@@ -227,7 +227,7 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
 .mi:hover{background:#CCFBF1;border-color:#99F6E4}
 .mi.act{background:#99F6E4;border-color:#0F766E;color:#115E59;transform:scale(1.03)}
 .mi.done{background:#CCFBF1;border-color:#0F766E;color:#115E59;cursor:default}
-.mi.err{background:#CCFBF1;border-color:#0F766E;color:#115E59;animation:shake .3s ease}
+.mi.err{background:#FEE2E2;border-color:#DC2626;color:#991B1B;animation:shake .3s ease}
 .match-fb{font-size:13px;margin-top:10px;color:var(--text2);font-weight:600}
 
 /* WORD BANK */
@@ -321,24 +321,24 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
 .sent-check-btn:hover{background:#99F6E4}
 .sent-fb{font-size:13px;margin-top:9px;font-weight:700;line-height:1.6}
 .sent-fb.ok{color:#065F46}.sent-fb.no{color:#991B1B}
-.sent-explain{margin-top:10px;background:#FFF7ED;border:2px solid #FED7AA;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.9;display:none;}
+.sent-explain{margin-top:10px;background:#FFF7ED;border:2px solid #DDD6FE;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.9;display:none;}
 .sent-explain.visible{display:block}
-.sent-explain-title{font-weight:800;color:#C2410C;margin-bottom:8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.sent-explain-title{font-weight:800;color:#6D28D9;margin-bottom:8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
 .sent-word{display:inline-flex;flex-direction:column;align-items:center;margin:3px 6px;vertical-align:top}
 .sent-word-zh{font-size:17px;font-family:'Noto Serif SC',serif;font-weight:700;color:#1C1917}
 .sent-word-py{font-size:10px;color:#78716C;font-weight:600}
 .sent-word-vn{font-size:10px;color:#A16207;font-weight:700;background:#FEF9C3;border-radius:6px;padding:1px 5px;margin-top:1px;text-align:center}
-.sent-score-bar{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#CCFBF1,#99F6E4);border-radius:14px;padding:16px 20px;border:2px solid #D8B4FE}
-.sent-score-circle{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#0F766E,#115E59);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0}
-.sent-score-text{font-size:15px;font-weight:800;color:#115E59}
-.sent-score-sub{font-size:12px;color:#0F766E;margin-top:3px}
+.sent-score-bar{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#EDE9FE,#DDD6FE);border-radius:14px;padding:16px 20px;border:2px solid #D8B4FE}
+.sent-score-circle{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#6D28D9,#4C1D95);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0}
+.sent-score-text{font-size:15px;font-weight:800;color:#4C1D95}
+.sent-score-sub{font-size:12px;color:#6D28D9;margin-top:3px}
 
 /* SCORE */
-.submit-btn{display:block;width:100%;padding:14px;background:linear-gradient(135deg,#0F766E,#115E59);color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 4px 16px rgba(124,58,237,.35);transition:all .18s;margin-bottom:20px;}
+.submit-btn{display:block;width:100%;padding:14px;background:linear-gradient(135deg,#6D28D9,#4C1D95);color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 4px 16px rgba(124,58,237,.35);transition:all .18s;margin-bottom:20px;}
 .submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(124,58,237,.45)}
-.score-wrap{display:none;background:#fff;border-radius:16px;padding:20px;box-shadow:var(--shadow);border:2px solid #99F6E4}
+.score-wrap{display:none;background:#fff;border-radius:16px;padding:20px;box-shadow:var(--shadow);border:2px solid #DDD6FE}
 .score-top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
-.score-ring{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#0F766E,#115E59);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:800;flex-shrink:0}
+.score-ring{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#6D28D9,#4C1D95);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:800;flex-shrink:0}
 .score-val{font-size:16px;font-weight:800;color:var(--text);margin-bottom:3px}
 .score-info{font-size:13px;color:var(--text2)}
 .score-time{font-size:12px;color:var(--text2);margin-top:4px}
@@ -349,15 +349,20 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
 .score-row{display:flex;align-items:center;gap:10px;margin-bottom:7px}
 .score-row-label{font-size:13px;font-weight:700;min-width:140px;color:var(--text)}
 .score-bar-mini{flex:1;height:6px;background:rgba(0,0,0,.07);border-radius:3px;overflow:hidden}
-.score-bar-fill{height:6px;background:linear-gradient(90deg,#0F766E,#115E59);border-radius:3px;transition:width .6s ease}
-.score-row-val{font-size:13px;font-weight:700;white-space:nowrap;color:#0F766E}
+.score-bar-fill{height:6px;background:linear-gradient(90deg,#6D28D9,#4C1D95);border-radius:3px;transition:width .6s ease}
+.score-row-val{font-size:13px;font-weight:700;white-space:nowrap;color:#6D28D9}
 .footer-wm{text-align:center;font-size:11px;color:var(--text2);padding:20px 0 10px;opacity:.6}
 
 .type-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.type-submit-btn{padding:10px 22px;background:linear-gradient(135deg,#0F766E,#0D9488);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s;box-shadow:0 4px 14px rgba(124,58,237,.3);}
+.type-submit-btn{padding:10px 22px;background:linear-gradient(135deg,#6D28D9,#7C3AED);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s;box-shadow:0 4px 14px rgba(124,58,237,.3);}
 .type-submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(124,58,237,.4)}
 .type-reset-btn{padding:10px 22px;background:transparent;color:var(--text2);border:2px solid rgba(0,0,0,.1);border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s;}
 .type-reset-btn:hover{background:#F3F4F6}
+.wo-vn{font-weight:700;margin-bottom:10px;color:#3B1F6B}
+.wo-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.err-sentence{gap:8px}
+.wo-chip{font-family:'Noto Serif SC',serif;font-size:17px;color:#3B1F6B;background:#fff;border:1.5px solid #C4B5FD;border-radius:9px;padding:6px 12px;cursor:pointer}
+.wo-check-btn{background:#7C4DFF;color:#fff;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;margin-right:8px}
 </style>
 </head>
 <body>
@@ -365,15 +370,15 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
 <!-- HERO -->
 <div class="hero">
   <a href="../../index.html#HSK2" class="back-link">◀ Quay lại HSK2</a>
-  <div class="hero-float">🎬</div>
-  <div class="hero-float2">🍜</div>
+  <div class="hero-float">⌚</div>
+  <div class="hero-float2">💕</div>
   <div class="hero-tag">Tiếng Trung Halaoshi · HSK 2</div>
   <div class="hero-title">Bài 8: 虽然你忘了，但是我记得<br>Mặc dù em quên, nhưng anh vẫn nhớ<span class="blink-cursor"></span></div>
-  <div class="hero-sub">Chủ đề: So sánh vị trí trái/phải (左/左边/右/右边/比) · Xem phim (爱情片/有意思/记得) · Đi ăn nhà hàng (点/花/饭馆) · Vợ chồng (妻子/丈夫) · Liên từ 虽然...但是</div>
+  <div class="hero-sub">Chủ đề: So sánh & tình cảm · Câu so sánh với 比 · 虽然…但是… · Vị trí 左边/右边</div>
   <div class="hero-badges">
     <span class="hbadge">📚 HSK 2.0</span>
     <span class="hbadge">⏱ ~15 phút</span>
-    <span class="hbadge">🎯 6 phần</span>
+    <span class="hbadge">🎯 7 phần</span>
     <span class="hbadge">16 từ vựng</span>
   </div>
 </div>
@@ -418,10 +423,13 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
       <span class="tab-dot"></span>4. Hội thoại
     </button>
     <button class="tab-btn" data-tab="p5" onclick="switchTab('p5',this)">
-      <span class="tab-dot"></span>5. Tìm lỗi sai
+      <span class="tab-dot"></span>5. Sắp xếp câu
     </button>
     <button class="tab-btn" data-tab="p6" onclick="switchTab('p6',this)">
-      <span class="tab-dot"></span>6. Dịch câu
+      <span class="tab-dot"></span>6. Dịch Việt–Trung
+    </button>
+    <button class="tab-btn" data-tab="p7" onclick="switchTab('p7',this)">
+      <span class="tab-dot"></span>7. Dịch Trung–Việt
     </button>
     <button class="tab-btn" data-tab="score" onclick="switchTab('score',this);calcScore()">
       <span class="tab-dot"></span>🏆 Tổng điểm
@@ -433,7 +441,7 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
   <!-- TAB: VOCAB -->
   <div class="tab-panel active" id="panel-vocab">
     <div class="sec-head">
-      <div class="sec-num" style="background:#CCFBF1;color:#0F766E">📖</div>
+      <div class="sec-num" style="background:#EDE9FE;color:#6D28D9">📖</div>
       <div class="sec-title">Từ vựng bài học</div>
     </div>
     <div class="sec-desc">Nhấn vào thẻ để lật — xem nghĩa & phiên âm, nhấn 🔊 để nghe phát âm! 🃏</div>
@@ -509,9 +517,9 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
   <div class="tab-panel" id="panel-p5">
     <div class="sec-head">
       <div class="sec-num" style="background:#EDE9FE;color:#7C4DFF">5</div>
-      <div class="sec-title">Tìm lỗi sai trong câu</div>
+      <div class="sec-title">Sắp xếp từ thành câu hoàn chỉnh</div>
     </div>
-    <div class="sec-desc">Mỗi câu được chia thành các phần (A, B, C...), một trong số đó chứa lỗi sai. Nhấn vào phần bạn cho là sai. 🔍<br><span style="font-style:italic">Lưu ý: một số câu có thể chứa từ mới chưa học — hãy dựa vào ngữ pháp của câu (vị trí đúng của từ) để tìm lỗi sai, không cần hiểu hết nghĩa từng từ.</span></div>
+    <div class="sec-desc">Bấm lần lượt vào các từ để ghép thành câu đúng theo nghĩa tiếng Việt, rồi nhấn "Kiểm tra". Bấm vào từ đã chọn để bỏ ra. 🧩</div>
     <div id="wo-wrap"></div>
   </div>
 
@@ -519,9 +527,9 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
   <div class="tab-panel" id="panel-p6">
     <div class="sec-head">
       <div class="sec-num" style="background:#CFFAFE;color:#0891B2">6</div>
-      <div class="sec-title">Dịch câu sang tiếng Trung</div>
+      <div class="sec-title">Dịch câu Việt → Trung</div>
     </div>
-    <div class="sec-desc">Nhập câu dịch tiếng Trung vào ô rồi nhấn "Nộp bài dịch câu". Giáo viên sẽ chữa trực tiếp trên lớp, không hiện đáp án đúng/sai ở đây nhé! ✍️</div>
+    <div class="sec-desc">Nhập câu dịch tiếng Trung vào ô rồi nhấn "Nộp bài dịch câu". Giáo viên sẽ chữa trực tiếp trên lớp, không hiện đáp án ở đây nhé! ✍️</div>
     <div id="sent-wrap"></div>
     <div class="type-actions" style="margin-top:14px">
       <button class="type-submit-btn" onclick="submitSentences()">📤 Nộp bài dịch câu</button>
@@ -530,13 +538,28 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
     <div id="sent-result" style="margin-top:14px"></div>
   </div>
 
+  <!-- TAB: P7 -->
+  <div class="tab-panel" id="panel-p7">
+    <div class="sec-head">
+      <div class="sec-num" style="background:#CFFAFE;color:#0891B2">7</div>
+      <div class="sec-title">Dịch câu Trung → Việt</div>
+    </div>
+    <div class="sec-desc">Đọc câu tiếng Trung, nhập bản dịch tiếng Việt rồi nhấn "Nộp bài". Nộp xong sẽ hiện đáp án tham khảo (dịch khác câu chữ mà đúng ý vẫn được). ✍️</div>
+    <div id="tv-wrap"></div>
+    <div class="type-actions" style="margin-top:14px">
+      <button class="type-submit-btn" onclick="submitTV()">📤 Nộp bài dịch Trung–Việt</button>
+      <button class="type-reset-btn" onclick="buildTV()">↺ Làm lại</button>
+    </div>
+    <div id="tv-result" style="margin-top:14px"></div>
+  </div>
+
   <!-- TAB: SCORE -->
   <div class="tab-panel" id="panel-score">
     <div class="sec-head">
       <div class="sec-num" style="background:#FEF9C3;color:#CA8A04">🏆</div>
       <div class="sec-title">Tổng kết điểm số</div>
     </div>
-    <div class="sec-desc">Kết quả tổng hợp toàn bộ 6 phần bài tập của bạn! 🎯</div>
+    <div class="sec-desc">Kết quả tổng hợp toàn bộ 7 phần bài tập của bạn! 🎯</div>
     <button class="submit-btn" id="score-calc-btn" onclick="calcScore()">🎯 Xem điểm tổng kết</button>
     <div class="score-wrap" id="score-wrap">
       <div class="score-top">
@@ -603,301 +626,56 @@ function getTimeStr() {
 startTimer();
 
 // DATA
-const vocabData = [
-  {zh:'手表',     py:'Shǒubiǎo',  vn:'Đồng hồ đeo tay',          e:'⌚',  pos:'dt.'},
-  {zh:'左边',     py:'Zuǒbian',   vn:'Bên trái',                 e:'⬅️', pos:'dt.'},
-  {zh:'左',       py:'Zuǒ',       vn:'Trái',                     e:'◀️', pos:'dt.'},
-  {zh:'比',       py:'Bǐ',        vn:'So, so với, hơn (so sánh)', e:'⚖️', pos:'giới./đgt.'},
-  {zh:'右边',     py:'Yòubian',   vn:'Bên phải',                 e:'➡️', pos:'dt.'},
-  {zh:'右',       py:'Yòu',       vn:'Phải',                     e:'▶️', pos:'dt.'},
-  {zh:'记得',     py:'Jìde',      vn:'Nhớ, nhớ là',              e:'🧠', pos:'đgt.'},
-  {zh:'爱情片',   py:'Àiqíngpiàn',vn:'Phim tình cảm',            e:'🎬', pos:'dt.'},
-  {zh:'有意思',   py:'Yǒu yìsi',  vn:'Hay, thú vị',              e:'😄', pos:''},
-  {zh:'点',       py:'Diǎn',      vn:'Gọi, chọn (món)',          e:'🍽️', pos:'đgt.'},
-  {zh:'虽然',     py:'Suīrán',    vn:'Mặc dù, tuy',              e:'🔀', pos:'liên.'},
-  {zh:'但是',     py:'Dànshì',    vn:'Nhưng',                    e:'🔁', pos:'liên.'},
-  {zh:'花',       py:'Huā',       vn:'Tiêu, chi tiêu',           e:'💸', pos:'đgt.'},
-  {zh:'妻子',     py:'Qīzi',      vn:'Vợ',                       e:'👰', pos:'dt.'},
-  {zh:'丈夫',     py:'Zhàngfu',   vn:'Chồng',                    e:'🤵', pos:'dt.'},
-  {zh:'饭馆',     py:'Fànguǎn',   vn:'Nhà hàng, quán ăn',        e:'🍜', pos:'dt.'},
-];
+const vocabData = [{"zh": "手表", "py": "Shǒubiǎo", "vn": "Đồng hồ treo tay", "e": "⌚", "pos": "dt."}, {"zh": "左边", "py": "Zuǒbian", "vn": "Bên trái", "e": "⬅️", "pos": "dt."}, {"zh": "左", "py": "Zuǒ", "vn": "Trái", "e": "👈", "pos": "dt."}, {"zh": "比", "py": "Bǐ", "vn": "So, so với, hơn (so sánh)", "e": "⚖️", "pos": "giới./đgt."}, {"zh": "右边", "py": "Yòubian", "vn": "Bên phải", "e": "➡️", "pos": "dt."}, {"zh": "右", "py": "Yòu", "vn": "Phải", "e": "👉", "pos": "dt."}, {"zh": "记得", "py": "Jìde", "vn": "Nhớ, nhớ là", "e": "🧠", "pos": "đgt."}, {"zh": "爱情片", "py": "Àiqíngpiàn", "vn": "Phim tình cảm", "e": "💕", "pos": "dt."}, {"zh": "有意思", "py": "Yǒu yìsi", "vn": "Hay, thú vị", "e": "✨", "pos": ""}, {"zh": "点", "py": "Diǎn", "vn": "Gọi, chọn (món)", "e": "🍽️", "pos": "đgt."}, {"zh": "虽然", "py": "Suīrán", "vn": "Mặc dù, tuy", "e": "🌂", "pos": "liên."}, {"zh": "但是", "py": "Dànshì", "vn": "Nhưng", "e": "↔️", "pos": "liên."}, {"zh": "花", "py": "Huā", "vn": "Tiêu, chi tiêu", "e": "💸", "pos": "đgt."}, {"zh": "妻子", "py": "Qīzi", "vn": "Vợ", "e": "👩", "pos": "dt."}, {"zh": "丈夫", "py": "Zhàngfu", "vn": "Chồng", "e": "👨", "pos": "dt."}, {"zh": "饭馆", "py": "Fànguǎn", "vn": "Nhà hàng, quán ăn", "e": "🏠", "pos": "dt."}];
 
-const mcQ = [
-  {img:'⌚', q:'"Đồng hồ đeo tay" tiếng Trung là?',
-   opts:['手表','眼镜','手机'], ans:0},
-  {img:'⬅️', q:'"Bên trái" tiếng Trung là?',
-   opts:['左边','右边','前边'], ans:0},
-  {img:'➡️', q:'"Bên phải" tiếng Trung là?',
-   opts:['右边','左边','后边'], ans:0},
-  {img:'⚖️', q:'Chọn từ đúng: "这个手表__那个贵。"（Cái đồng hồ này đắt hơn cái kia）',
-   opts:['比','和','跟'], ans:0},
-  {img:'🧠', q:'"Nhớ, nhớ là" tiếng Trung là?',
-   opts:['记得','忘','知道'], ans:0},
-  {img:'🎬', q:'"Phim tình cảm" tiếng Trung là?',
-   opts:['爱情片','喜剧片','动作片'], ans:0},
-  {img:'😄', q:'"Hay, thú vị" tiếng Trung là?',
-   opts:['有意思','没有意思','不错'], ans:0},
-  {img:'🍽️', q:'"Gọi, chọn (món)" tiếng Trung là?',
-   opts:['点','吃','买'], ans:0},
-  {img:'💸', q:'"Tiêu, chi tiêu" tiếng Trung là?',
-   opts:['花','买','给'], ans:0},
-  {img:'🔀', q:'Chọn cặp liên từ đúng: "__今天很忙，__他还是来了。"（Mặc dù hôm nay rất bận, nhưng anh ấy vẫn đến）',
-   opts:['虽然...但是','因为...所以','如果...就'], ans:0},
-];
+const mcQ = [{"img": "⌚", "q": "\"Đồng hồ đeo tay\" tiếng Trung là?", "opts": ["手表", "手机", "书包"], "ans": 0}, {"img": "🧠", "q": "\"Nhớ\" tiếng Trung là?", "opts": ["记得", "忘", "觉得"], "ans": 0}, {"img": "💕", "q": "\"Phim tình cảm\" tiếng Trung là?", "opts": ["爱情片", "电影院", "电影票"], "ans": 0}, {"img": "🍽️", "q": "\"Nhà hàng, quán ăn\" tiếng Trung là?", "opts": ["饭馆", "酒店", "教室"], "ans": 0}, {"img": "👩", "q": "\"Vợ\" tiếng Trung là?", "opts": ["妻子", "丈夫", "奶奶"], "ans": 0}, {"img": "👨", "q": "\"Chồng\" tiếng Trung là?", "opts": ["丈夫", "妻子", "爷爷"], "ans": 0}, {"img": "💸", "q": "\"Tiêu (tiền)\" tiếng Trung là?", "opts": ["花", "卖", "送"], "ans": 0}, {"img": "⚖️", "q": "Chọn từ đúng: \"今天__昨天冷。\"", "opts": ["比", "跟", "更"], "ans": 0}, {"img": "📋", "q": "Chọn từ đúng: \"你想吃什么？你来__菜吧。\"", "opts": ["点", "花", "拿"], "ans": 0}, {"img": "🌂", "q": "Chọn từ đúng: \"虽然下雨了，__他还去跑步。\"", "opts": ["但是", "所以", "因为"], "ans": 0}];
 
-const matchZH = ['手表','左边','右边','记得','爱情片','点','花','饭馆'];
-const matchVN = ['Đồng hồ đeo tay','Bên trái','Bên phải','Nhớ, nhớ là','Phim tình cảm','Gọi, chọn (món)','Tiêu, chi tiêu','Nhà hàng, quán ăn'];
+const matchZH = ["手表", "左边", "右边", "记得", "有意思", "妻子", "丈夫", "饭馆"];
+const matchVN = ["Đồng hồ đeo tay", "Bên trái", "Bên phải", "Nhớ", "Hay, thú vị", "Vợ", "Chồng", "Nhà hàng, quán ăn"];
 const mCorrect = {0:0, 1:1, 2:2, 3:3, 4:4, 5:5, 6:6, 7:7};
-const mShuffled = [4,7,1,5,0,6,2,3];
+const mShuffled = [3,6,1,5,0,7,2,4];
 
-const fillWords = ['比','虽然','但是','记得','花','点','左边','右边'];
-const fillRows = [
-  {pre:'这块手表',               ans:'比',   suf:'那块贵。',           py:'bǐ'},
-  {pre:'',                       ans:'虽然', suf:'她很累，但是还是来了。', py:'suīrán'},
-  {pre:'她很累，',               ans:'但是', suf:'还是来了。',         py:'dànshì'},
-  {pre:'你',                     ans:'记得', suf:'我的名字吗？',       py:'jìde'},
-  {pre:'他这个月',               ans:'花',   suf:'了很多钱。',         py:'huā'},
-  {pre:'我们',                   ans:'点',   suf:'两个菜吧。',         py:'diǎn'},
-  {pre:'',                       ans:'左边', suf:'的手表比右边的便宜。', py:'zuǒbian'},
-  {pre:'洗手间在',               ans:'右边', suf:'。',                 py:'yòubian'},
-];
+const fillWords = ["比", "记得", "有意思", "虽然", "花", "点", "左边", "饭馆"];
+const fillRows = [{"pre": "哥哥", "ans": "比", "suf": "我高。", "py": "bǐ"}, {"pre": "你还", "ans": "记得", "suf": "他的名字吗？", "py": "jìde"}, {"pre": "这本书很", "ans": "有意思", "suf": "。", "py": "yǒu yìsi"}, {"pre": "", "ans": "虽然", "suf": "很累，但是我很高兴。", "py": "suīrán"}, {"pre": "买这块手表", "ans": "花", "suf": "了很多钱。", "py": "huā"}, {"pre": "服务员，我们要", "ans": "点", "suf": "菜。", "py": "diǎn"}, {"pre": "学校在我的", "ans": "左边", "suf": "，不在右边。", "py": "zuǒbian"}, {"pre": "这家", "ans": "饭馆", "suf": "的菜很好吃。", "py": "fànguǎn"}];
 
-const dlgQ = [
-  {
-    lines:[
-      {n:'妻子', s:'l', t:'你记得今天晚上我们要去看电影吗？'},
-      {n:'丈夫', s:'r', t:'记得，看什么电影？'},
-      {n:'妻子', s:'l', t:'一部爱情片，听说很有意思。'},
-      {n:'丈夫', s:'r', t:'好，那我们几点走？'},
-    ],
-    q:'他们今天晚上要做什么？',
-    opts:['去看电影','去饭馆吃饭','去买手表'],
-    ans:0
-  },
-  {
-    lines:[
-      {n:'丈夫', s:'r', t:'这块手表多少钱？'},
-      {n:'妻子', s:'l', t:'左边的比右边的贵一点儿。'},
-      {n:'丈夫', s:'r', t:'那我们买右边的吧。'},
-      {n:'妻子', s:'l', t:'好，虽然贵一点儿，但是左边的更好看。'},
-    ],
-    q:'左边的手表怎么样？',
-    opts:['比右边的贵','比右边的便宜','和右边的一样'],
-    ans:0
-  },
-  {
-    lines:[
-      {n:'妻子', s:'l', t:'我们去哪个饭馆吃饭？'},
-      {n:'丈夫', s:'r', t:'前边那个饭馆怎么样？'},
-      {n:'妻子', s:'l', t:'好，我们点几个菜吧。'},
-      {n:'丈夫', s:'r', t:'好，虽然贵了一点儿，但是很好吃。'},
-    ],
-    q:'他们打算做什么？',
-    opts:['去饭馆点菜吃饭','去看电影','去买东西'],
-    ans:0
-  },
-];
+const dlgQ = [{"lines": [{"n": "小雪", "s": "l", "t": "你的手表真好看！"}, {"n": "Minh", "s": "r", "t": "是我妻子送的。"}, {"n": "小雪", "s": "l", "t": "贵不贵？"}, {"n": "Minh", "s": "r", "t": "虽然有点儿贵，但是我很喜欢。"}], "q": "手表是谁送的？", "opts": ["他丈夫", "他妻子", "他朋友"], "ans": 1}, {"lines": [{"n": "小雪", "s": "l", "t": "今天晚上看什么电影？"}, {"n": "Minh", "s": "r", "t": "看爱情片吧，很有意思。"}, {"n": "小雪", "s": "l", "t": "你不是看过了吗？"}, {"n": "Minh", "s": "r", "t": "虽然看过了，但是我还想看。"}], "q": "他们可能看什么电影？", "opts": ["爱情片", "旅游的电影", "不看电影"], "ans": 0}, {"lines": [{"n": "小雪", "s": "l", "t": "请问，那个饭馆在哪儿？"}, {"n": "Minh", "s": "r", "t": "在商场右边。"}, {"n": "小雪", "s": "l", "t": "远吗？"}, {"n": "Minh", "s": "r", "t": "不远，比车站近。"}], "q": "饭馆在哪儿？", "opts": ["商场右边", "商场左边", "车站里"], "ans": 0}];
 
 const ERR_LETTERS = ['A','B','C','D','E','F','G','H'];
 const errData = [
-  {
-    segs: ['这块手表', '贵', '比', '那块。'],
-    ans: 1,
-    fix: '这块手表比那块贵。',
-    explain: 'Câu so sánh dùng cấu trúc A + 比 + B + tính từ; vị ngữ tính từ 贵 phải đứng ở cuối câu, sau đối tượng so sánh 那块, không đứng trước 比.'
-  },
-  {
-    segs: ['左边的手表', '便宜', '比', '右边的。'],
-    ans: 1,
-    fix: '左边的手表比右边的便宜。',
-    explain: 'Giống cấu trúc A + 比 + B + tính từ, tính từ 便宜 phải đứng cuối câu, sau 右边的, không đứng trước 比.'
-  },
-  {
-    segs: ['今天很忙，', '虽然', '但是', '我还是来了。'],
-    ans: 1,
-    fix: '虽然今天很忙，但是我还是来了。',
-    explain: '虽然 phải đứng ở đầu mệnh đề nhượng bộ (虽然 + mệnh đề), không đứng sau mệnh đề đó; đây là cặp liên từ cố định 虽然...但是.'
-  },
-  {
-    segs: ['我', '他的', '电话号码。', '记得'],
-    ans: 3,
-    fix: '我记得他的电话号码。',
-    explain: '记得 (nhớ) là động từ, phải đứng ngay sau chủ ngữ 我, trước tân ngữ 他的电话号码, không đặt ở cuối câu.'
-  },
-  {
-    segs: ['我们', '两个菜', '吧。', '点'],
-    ans: 3,
-    fix: '我们点两个菜吧。',
-    explain: '点 (gọi, chọn món) là động từ, phải đứng ngay sau chủ ngữ 我们, tân ngữ 两个菜 đứng ngay sau nó, không đặt 点 ở cuối câu.'
-  },
-  {
-    segs: ['他', '很多钱', '这个月', '花了'],
-    ans: 3,
-    fix: '他这个月花了很多钱。',
-    explain: '花了 (đã tiêu) là động từ, tân ngữ 很多钱 phải đứng ngay sau nó, không đặt 花了 ở cuối câu.'
-  },
-  {
-    segs: ['洗手间', '右边', '在。'],
-    ans: 2,
-    fix: '洗手间在右边。',
-    explain: '在 (ở) là động từ chỉ vị trí, phải đứng ngay sau chủ ngữ 洗手间, tân ngữ chỉ nơi chốn 右边 đứng ngay sau nó, không đặt 在 ở cuối câu.'
-  },
-  {
-    segs: ['这个饭馆贵，', '虽然', '但是很好吃。'],
-    ans: 1,
-    fix: '虽然这个饭馆贵，但是很好吃。',
-    explain: '虽然 phải đứng ở đầu mệnh đề nhượng bộ đầu tiên, không đứng ở giữa câu; cấu trúc cố định 虽然...但是.'
-  },
-  {
-    segs: ['这部电影', '有意思', '很。'],
-    ans: 2,
-    fix: '这部电影很有意思。',
-    explain: '很 (rất) là phó từ mức độ, phải đứng ngay trước tính từ 有意思, không đặt ở cuối câu.'
-  },
-  {
-    segs: ['他的妻子', '每个人的名字', '记得。'],
-    ans: 2,
-    fix: '他的妻子记得每个人的名字。',
-    explain: '记得 là động từ, phải đứng ngay sau chủ ngữ 他的妻子, tân ngữ 每个人的名字 đứng ngay sau nó, không đặt 记得 ở cuối câu.'
-  },
+  {"words": ["左边", "那个", "手表", "比", "右边", "的", "贵", "一点儿"], "zh": "左边那个手表比右边的贵一点儿。", "vn": "Cái đồng hồ bên trái đắt hơn cái bên phải một chút.", "ans": 1},
+  {"words": ["你", "还", "记得", "我们", "第一次", "看", "的", "爱情片", "吗"], "zh": "你还记得我们第一次看的爱情片吗？", "vn": "Bạn còn nhớ phim tình cảm đầu tiên chúng ta xem không?", "alt": ["我们第一次看的爱情片你还记得吗"], "ans": 1},
+  {"words": ["虽然", "这个", "饭馆", "很", "小", "但是", "菜", "很", "好吃"], "zh": "虽然这个饭馆很小，但是菜很好吃。", "vn": "Tuy quán ăn này rất nhỏ, nhưng món ăn rất ngon.", "alt": ["这个饭馆虽然很小但是菜很好吃"], "ans": 1},
+  {"words": ["今天", "看", "电影", "花", "了", "我们", "很", "多", "钱"], "zh": "今天看电影花了我们很多钱。", "vn": "Hôm nay đi xem phim tốn của chúng tôi rất nhiều tiền.", "ans": 1},
+  {"words": ["他", "妻子", "是", "一个", "很", "有意思", "的", "人"], "zh": "他妻子是一个很有意思的人。", "vn": "Vợ anh ấy là một người rất thú vị.", "ans": 1},
+  {"words": ["现在", "已经", "十点", "了", "你", "快", "点儿", "睡觉", "吧"], "zh": "现在已经十点了，你快点儿睡觉吧。", "vn": "Bây giờ đã mười giờ rồi, bạn mau đi ngủ đi.", "alt": ["你快点儿睡觉吧现在已经十点了"], "ans": 1},
+  {"words": ["这个", "手表", "花", "了", "我", "五百", "元", "钱"], "zh": "这个手表花了我五百元钱。", "vn": "Chiếc đồng hồ này tốn của tôi năm trăm tệ.", "ans": 1},
+  {"words": ["虽然", "天气", "不", "好", "但是", "我们", "还是", "去", "了"], "zh": "虽然天气不好，但是我们还是去了。", "vn": "Tuy thời tiết không tốt, nhưng chúng tôi vẫn đi.", "ans": 1},
+  {"words": ["往", "右", "走", "五分钟", "就", "能", "看见", "饭馆"], "zh": "往右走五分钟就能看见饭馆。", "vn": "Đi về bên phải năm phút là thấy quán ăn.", "ans": 1},
+  {"words": ["我", "记得", "她", "丈夫", "喜欢", "喝", "茶"], "zh": "我记得她丈夫喜欢喝茶。", "vn": "Tôi nhớ chồng cô ấy thích uống trà.", "ans": 1}
 ];
 
-const sentData = [
-  {
-    vn: 'Cái đồng hồ đeo tay này đắt hơn cái kia một chút.',
-    zh: ['这块手表比那块贵一点儿。'],
-    words: [
-      {zh:'这块手表', vn:'cái đồng hồ này'},
-      {zh:'比',       vn:'so với, hơn'},
-      {zh:'那块',     vn:'cái kia'},
-      {zh:'贵一点儿', vn:'đắt hơn một chút'},
-      {zh:'。',       vn:''},
-    ],
-    note: 'Cấu trúc so sánh A + 比 + B + tính từ + 一点儿 diễn tả mức độ chênh lệch nhỏ.'
-  },
-  {
-    vn: 'Bên trái là phòng ngủ, bên phải là phòng bếp.',
-    new_words: '卧室 (wòshì) - phòng ngủ; 厨房 (chúfáng) - phòng bếp',
-    zh: ['左边是卧室，右边是厨房。'],
-    words: [
-      {zh:'左边',   vn:'bên trái'},
-      {zh:'是',     vn:'là'},
-      {zh:'卧室',   vn:'phòng ngủ'},
-      {zh:'，',     vn:''},
-      {zh:'右边',   vn:'bên phải'},
-      {zh:'是',     vn:'là'},
-      {zh:'厨房',   vn:'phòng bếp'},
-      {zh:'。',     vn:''},
-    ],
-    note: '左边/右边 + 是 + danh từ dùng để giới thiệu vị trí của sự vật.'
-  },
-  {
-    vn: 'Bạn có nhớ tên của cô ấy không?',
-    zh: ['你记得她的名字吗？'],
-    words: [
-      {zh:'你',       vn:'bạn'},
-      {zh:'记得',     vn:'nhớ'},
-      {zh:'她的名字', vn:'tên của cô ấy'},
-      {zh:'吗',       vn:'không (câu hỏi)'},
-      {zh:'？',       vn:''},
-    ],
-    note: '记得 + tân ngữ = "nhớ điều gì"; 吗 dùng để tạo câu hỏi có/không.'
-  },
-  {
-    vn: 'Tối nay chúng ta đi xem một bộ phim tình cảm nhé.',
-    zh: ['今天晚上我们去看一部爱情片吧。'],
-    words: [
-      {zh:'今天晚上', vn:'tối nay'},
-      {zh:'我们',     vn:'chúng ta'},
-      {zh:'去看',     vn:'đi xem'},
-      {zh:'一部',     vn:'một bộ (phim)'},
-      {zh:'爱情片',   vn:'phim tình cảm'},
-      {zh:'吧',       vn:'nhé (đề nghị)'},
-      {zh:'。',       vn:''},
-    ],
-    note: '部 là lượng từ dùng cho phim; 吧 đặt cuối câu để đề nghị, rủ rê.'
-  },
-  {
-    vn: 'Bộ phim này rất thú vị, tôi rất thích.',
-    zh: ['这部电影很有意思，我很喜欢。'],
-    words: [
-      {zh:'这部电影', vn:'bộ phim này'},
-      {zh:'很有意思', vn:'rất thú vị'},
-      {zh:'，',       vn:''},
-      {zh:'我',       vn:'tôi'},
-      {zh:'很喜欢',   vn:'rất thích'},
-      {zh:'。',       vn:''},
-    ],
-    note: '有意思 (hay, thú vị) thường làm vị ngữ tính từ đứng sau 很.'
-  },
-  {
-    vn: 'Chúng ta gọi hai món ăn ở nhà hàng này nhé.',
-    zh: ['我们在这个饭馆点两个菜吧。'],
-    words: [
-      {zh:'我们',     vn:'chúng ta'},
-      {zh:'在这个饭馆', vn:'ở nhà hàng này'},
-      {zh:'点',       vn:'gọi, chọn (món)'},
-      {zh:'两个菜',   vn:'hai món ăn'},
-      {zh:'吧',       vn:'nhé (đề nghị)'},
-      {zh:'。',       vn:''},
-    ],
-    note: '点 + món ăn = "gọi món gì"; 在 + địa điểm đứng trước động từ để chỉ nơi diễn ra hành động.'
-  },
-  {
-    vn: 'Mặc dù nhà hàng này hơi đắt, nhưng đồ ăn rất ngon.',
-    zh: ['虽然这个饭馆有点儿贵，但是很好吃。'],
-    words: [
-      {zh:'虽然',       vn:'mặc dù'},
-      {zh:'这个饭馆',   vn:'nhà hàng này'},
-      {zh:'有点儿贵',   vn:'hơi đắt'},
-      {zh:'，',         vn:''},
-      {zh:'但是',       vn:'nhưng'},
-      {zh:'很好吃',     vn:'rất ngon'},
-      {zh:'。',         vn:''},
-    ],
-    note: 'Cặp liên từ cố định 虽然...但是 = "mặc dù... nhưng...".'
-  },
-  {
-    vn: 'Chồng tôi tháng này tiêu rất nhiều tiền.',
-    zh: ['我丈夫这个月花了很多钱。'],
-    words: [
-      {zh:'我丈夫',     vn:'chồng tôi'},
-      {zh:'这个月',     vn:'tháng này'},
-      {zh:'花了',       vn:'đã tiêu'},
-      {zh:'很多钱',     vn:'rất nhiều tiền'},
-      {zh:'。',         vn:''},
-    ],
-    note: '花 + số tiền = "tiêu bao nhiêu tiền"; 了 dùng để nhấn mạnh hành động đã hoàn thành.'
-  },
-  {
-    vn: 'Vợ anh ấy làm việc ở bệnh viện.',
-    new_words: '医院 (yīyuàn) - bệnh viện',
-    zh: ['他的妻子在医院工作。'],
-    words: [
-      {zh:'他的妻子', vn:'vợ anh ấy'},
-      {zh:'在医院',   vn:'ở bệnh viện'},
-      {zh:'工作',     vn:'làm việc'},
-      {zh:'。',       vn:''},
-    ],
-    note: '在 + địa điểm đứng trước động từ 工作 để chỉ nơi làm việc.'
-  },
-  {
-    vn: 'Chiếc đồng hồ bên trái đẹp hơn chiếc bên phải một chút.',
-    zh: ['左边的手表比右边的漂亮一点儿。'],
-    words: [
-      {zh:'左边的手表', vn:'chiếc đồng hồ bên trái'},
-      {zh:'比',         vn:'so với, hơn'},
-      {zh:'右边的',     vn:'chiếc bên phải'},
-      {zh:'漂亮一点儿', vn:'đẹp hơn một chút'},
-      {zh:'。',         vn:''},
-    ],
-    note: 'A + 比 + B + tính từ + 一点儿 = "A hơn B một chút"; định ngữ 左边的/右边的 dùng thay cho danh từ đã nhắc trước đó (手表).'
-  },
-];
+const sentData = [{"vn": "Đồng hồ bên trái tuy đẹp, nhưng đắt hơn cái bên phải."}, {"vn": "Tôi nhớ bạn thích xem phim tình cảm, tối nay chúng ta đi xem đi."}, {"vn": "Bộ phim này rất thú vị, tôi còn muốn xem thêm một lần."}, {"vn": "Tuy công việc hơi mệt, nhưng ngày nào tôi cũng rất vui."}, {"vn": "Sinh nhật vợ, anh ấy đã tiêu rất nhiều tiền để mua quà cho cô ấy."}, {"vn": "Chồng tôi làm việc ở một quán ăn phía trước bệnh viện."}, {"vn": "Bây giờ đã tám giờ đúng rồi, sao anh ấy vẫn chưa đến?"}, {"vn": "Cái đồng hồ đẹp như vậy, bạn đã tiêu bao nhiêu tiền để mua?"}, {"vn": "Quán ăn ở bên trái trường học, món ăn ở đó rất ngon."}, {"vn": "Cái cặp bên tay phải tôi là quà chồng tặng."}];
+
+const tvData = [{"zh": "右边那个手表是我丈夫的。", "py": "Yòu biān nà ge shǒu biǎo shì wǒ zhàng fū de.", "vn": "Chiếc đồng hồ bên phải kia là của chồng tôi."}, {"zh": "你还记得我的生日吗？", "py": "Nǐ hái jì de wǒ de shēng rì ma?", "vn": "Bạn còn nhớ sinh nhật tôi không?"}, {"zh": "那个爱情片很有意思，我想再看一次。", "py": "Nà ge ài qíng piàn hěn yǒu yì si, wǒ xiǎng zài kàn yī cì.", "vn": "Phim tình cảm đó rất hay, tôi muốn xem lại lần nữa."}, {"zh": "虽然下雨了，但是他还去跑步。", "py": "Suī rán xià yǔ le, dàn shì tā hái qù pǎo bù.", "vn": "Tuy trời mưa, nhưng anh ấy vẫn đi chạy bộ."}, {"zh": "他给妻子买手表花了很多钱。", "py": "Tā gěi qī zǐ mǎi shǒu biǎo huā le hěn duō qián.", "vn": "Anh ấy mua đồng hồ cho vợ tốn rất nhiều tiền."}, {"zh": "现在十点，饭馆已经有很多人了。", "py": "Xiàn zài shí diǎn, fàn guǎn yǐ jīng yǒu hěn duō rén le.", "vn": "Bây giờ mười giờ, quán ăn đã đông người."}, {"zh": "左边的衣服比右边的便宜。", "py": "Zuǒ biān de yī fú bǐ yòu biān de pián yi.", "vn": "Quần áo bên trái rẻ hơn bên phải."}, {"zh": "这个书包花了我九十元。", "py": "Zhè ge shū bāo huā le wǒ jiǔ shí yuán.", "vn": "Cái cặp này tốn của tôi 90 tệ."}, {"zh": "虽然很累，但是很有意思。", "py": "Suī rán hěn lèi, dàn shì hěn yǒu yì si.", "vn": "Tuy rất mệt, nhưng rất thú vị."}, {"zh": "我妻子比我忙。", "py": "Wǒ qī zǐ bǐ wǒ máng.", "vn": "Vợ tôi bận hơn tôi."}];
 
 let sentAnswers = {};
 let sentSubmitted = false;
-const sentExplain = sentData.map(d => d.words);
+let tvAnswers = {};
+
+// XÁO TRỘN ĐÁP ÁN (mỗi lần mở trang một thứ tự mới)
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+[...mcQ, ...dlgQ].forEach(item => {
+  const right = item.opts[item.ans];
+  shuffle(item.opts);
+  item.ans = item.opts.indexOf(right);
+});
+shuffle(fillWords);
 
 // STATE
 let errAns = new Array(errData.length).fill(-1);
@@ -910,7 +688,7 @@ let selChip = null;
 // PROGRESS
 function upProg() {
   let n = 0;
-  const tot = mcQ.length + matchZH.length + fillRows.length + dlgQ.length + errData.length + sentData.length;
+  const tot = mcQ.length + matchZH.length + fillRows.length + dlgQ.length + errData.length + sentData.length + tvData.length;
   mcAns.forEach(a => { if(a >= 0) n++ });
   dlgAns.forEach(a => { if(a >= 0) n++ });
   n += mState.done.size;
@@ -919,6 +697,7 @@ function upProg() {
   sentData.forEach((item, i) => {
     if((sentAnswers[i] || '').trim()) n++;
   });
+  tvData.forEach((_, i) => { if((tvAnswers[i] || '').trim()) n++; });
   const p = Math.round(n / tot * 100);
   document.getElementById('prog').style.width = p + '%';
   document.getElementById('prog-lbl').textContent = n + ' / ' + tot;
@@ -1231,49 +1010,48 @@ function playDialogue(i) {
 }
 
 // TÌM LỖI SAI
+function errAnsArr(item) { return [item.ans]; }
+let woPick = errData.map(() => []), woOrder = [];
+const woClean = s => s.replace(/[\s，。？！、：“”]/g, '');
 function buildErr() {
   const wrap = document.getElementById('wo-wrap');
   wrap.innerHTML = '';
   errData.forEach((item, i) => {
+    const order = item.words.map((_, k) => k);
+    do { shuffle(order); } while (order.every((k, n) => k === n));
+    woOrder[i] = order;
     const card = document.createElement('div');
     card.className = 'wo-card';
-    card.id = 'err-card-' + i;
-    let html = `<div class="q-tag">Câu ${i+1}</div><div class="err-sentence" id="err-sent-${i}">`;
-    item.segs.forEach((seg, si) => {
-      html += `<span class="err-seg" onclick="selectErrSeg(${i},${si})"><span class="err-badge">${ERR_LETTERS[si]}</span>${seg}</span>`;
-    });
-    html += `</div>
-      <div class="wo-actions">
-        <button class="wo-reset-btn" onclick="resetErr(${i})">↺ Làm lại</button>
-      </div>
+    card.innerHTML = `<div class="q-tag">Câu ${i+1}</div><div class="wo-vn">${item.vn}</div>
+      <div class="err-sentence" id="wo-ans-${i}"></div><div class="wo-bank" id="wo-bank-${i}"></div>
+      <div class="wo-actions"><button class="wo-check-btn" onclick="checkWo(${i})">✔ Kiểm tra</button>
+      <button class="wo-reset-btn" onclick="resetErr(${i})">↺ Làm lại</button></div>
       <div class="wo-fb" id="err-fb-${i}"></div>`;
-    card.innerHTML = html;
     wrap.appendChild(card);
+    drawWo(i);
   });
 }
-function selectErrSeg(i, si) {
+function drawWo(i) {
+  const chip = (k, fn) => `<button type="button" class="wo-chip" onclick="${fn}(${i},${k})">${errData[i].words[k]}</button>`;
+  document.getElementById('wo-ans-' + i).innerHTML = woPick[i].map(k => chip(k, 'dropWo')).join('');
+  document.getElementById('wo-bank-' + i).innerHTML = woOrder[i].filter(k => !woPick[i].includes(k)).map(k => chip(k, 'pickWo')).join('');
+}
+function pickWo(i, k) { if(errAns[i] !== -1 || woPick[i].includes(k)) return; woPick[i].push(k); drawWo(i); }
+function dropWo(i, k) { if(errAns[i] !== -1) return; woPick[i] = woPick[i].filter(x => x !== k); drawWo(i); }
+function checkWo(i) {
   if(errAns[i] !== -1) return;
-  errAns[i] = si;
-  const sentEl = document.getElementById('err-sent-' + i);
-  const fb = document.getElementById('err-fb-' + i);
-  sentEl.querySelectorAll('.err-seg').forEach((el, k) => {
-    if(k === errData[i].ans) el.className = 'err-seg ok';
-    else if(k === si) el.className = 'err-seg no';
-    else el.className = 'err-seg';
-  });
+  const item = errData[i], fb = document.getElementById('err-fb-' + i);
+  if(woPick[i].length < item.words.length) { fb.style.color = '#92400E'; fb.textContent = 'Em hãy xếp hết các từ rồi mới kiểm tra nhé!'; return; }
+  const mine = woPick[i].map(k => item.words[k]).join('');
+  const ok = [item.words.join(''), ...(item.alt || [])].includes(mine);
+  errAns[i] = ok ? 1 : 0;
+  fb.style.color = ok ? '#065F46' : '#991B1B';
+  fb.innerHTML = (ok ? '\u2705 Chính xác! ' : '\u274c Chưa đúng! Đáp án: ') + '<span style="font-family:\'Noto Serif SC\',serif">' + (ok && mine !== item.words.join('') ? mine : item.zh) + '</span>'
+    + (!ok && item.alt ? '<br>Cũng đúng: ' + item.alt.join(' / ') : '');
   upProg();
-  if(si === errData[i].ans) {
-    fb.innerHTML = '\u2705 Chính xác! Câu đúng: <span style="font-family:\'Noto Serif SC\',serif">' + errData[i].fix + '</span><br>' + errData[i].explain;
-    fb.style.color = '#065F46';
-  } else {
-    fb.innerHTML = '\u274c Chưa đúng! Lỗi nằm ở phần ' + ERR_LETTERS[errData[i].ans] + '. Câu đúng: <span style="font-family:\'Noto Serif SC\',serif">' + errData[i].fix + '</span><br>' + errData[i].explain;
-    fb.style.color = '#991B1B';
-  }
 }
 function resetErr(i) {
-  errAns[i] = -1;
-  const sentEl = document.getElementById('err-sent-' + i);
-  sentEl.querySelectorAll('.err-seg').forEach(el => el.className = 'err-seg');
+  errAns[i] = -1; woPick[i] = []; drawWo(i);
   document.getElementById('err-fb-' + i).innerHTML = '';
   upProg();
 }
@@ -1362,7 +1140,47 @@ function submitSentences() {
   sentSubmitted = true;
   document.getElementById('sent-result').scrollIntoView({behavior:'smooth'});
 }
-function resetSentences() { buildSentences(); }
+function resetSentences() { buildSentences(); document.getElementById('sent-result').innerHTML = ''; upProg(); }
+
+function refBox(html) {
+  return '<div style="margin-top:6px;background:#FFF7ED;border:2px solid #DDD6FE;border-radius:10px;padding:8px 12px;font-weight:600;color:#7C2D12">📌 Đáp án tham khảo:<br>' + html + '</div>';
+}
+
+// DỊCH TRUNG → VIỆT
+function buildTV() {
+  const wrap = document.getElementById('tv-wrap');
+  wrap.innerHTML = ''; tvAnswers = {};
+  document.getElementById('tv-result').innerHTML = '';
+  tvData.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'sent-card';
+    card.innerHTML = `
+      <div class="sent-num">Câu ${i+1}</div>
+      <div class="sent-vn" style="font-family:'Noto Serif SC',serif">${item.zh}</div>
+      ${item.new_words ? '<div style="font-size:12px;color:#b45309;background:#fef3c7;border-radius:6px;padding:4px 8px;margin-bottom:6px;display:inline-block">🆕 ' + item.new_words + '</div>' : ''}
+      <div class="sent-input-row">
+        <input class="sent-input" id="ti-${i}" type="text" placeholder="Nhập bản dịch tiếng Việt..." autocomplete="off">
+      </div>
+      <div class="sent-fb" id="tf-${i}"></div>`;
+    wrap.appendChild(card);
+    document.getElementById('ti-'+i).addEventListener('input', e => { tvAnswers[i] = e.target.value; upProg(); });
+  });
+  upProg();
+}
+function submitTV() {
+  let answered = 0;
+  tvData.forEach((item, i) => {
+    const val = document.getElementById('ti-'+i).value.trim();
+    tvAnswers[i] = val;
+    if(val) answered++;
+    const fb = document.getElementById('tf-'+i);
+    fb.textContent = val ? '📥 Đã nộp.' : '⚠️ Bạn chưa nhập câu này.';
+    fb.insertAdjacentHTML('beforeend', refBox(item.vn + '<br><span style="font-size:12px;opacity:.8">' + item.py + '</span>'));
+  });
+  upProg();
+  document.getElementById('tv-result').innerHTML = `<div class="sent-score-bar"><div class="sent-score-circle">${answered}/${tvData.length}</div><div><div class="sent-score-text">📤 Đã nộp bài dịch Trung–Việt!</div><div class="sent-score-sub">Đối chiếu với đáp án tham khảo, giáo viên sẽ chữa trên lớp.</div></div></div>`;
+  document.getElementById('tv-result').scrollIntoView({behavior:'smooth'});
+}
 
 // SCORE
 function calcScore() {
@@ -1387,18 +1205,18 @@ function calcScore() {
   const gradeLabel=pct>=90?'Xuất sắc':pct>=75?'Khá giỏi':pct>=60?'Trung bình':'Cần cố gắng';
   const sw=document.getElementById('score-wrap');
   sw.style.display='block';
-  document.getElementById('s-ring').innerHTML=`<div>${ok}/${tot}</div><div style="font-size:10px;font-weight:700;color:#99F6E4">${pct}%</div>`;
+  document.getElementById('s-ring').innerHTML=`<div>${ok}/${tot}</div><div style="font-size:10px;font-weight:700;color:#DDD6FE">${pct}%</div>`;
   const emoji=pct>=90?'\uD83C\uDFC6':pct>=75?'\uD83C\uDF8A':pct>=60?'\uD83D\uDC4D':'\uD83D\uDCAA';
   const msg=pct>=90?'Xuất sắc! Em học rất tốt!':pct>=75?'Khá giỏi! Ôn thêm một chút nhé!':pct>=60?'Trung bình. Cần ôn lại một số phần!':'Cố gắng lên! Xem lại đáp án nhé!';
   document.getElementById('s-val').innerHTML=`${emoji} ${msg} <span class="grade-badge grade-${grade}">Loại ${grade} — ${gradeLabel}</span>`;
-  document.getElementById('s-sub').textContent=`Tổng điểm (5 phần đầu): ${pct}% — Đúng ${ok} / ${tot} câu. Phần Dịch câu do giáo viên chấm riêng.`;
+  document.getElementById('s-sub').textContent=`Tổng điểm (5 phần đầu): ${pct}% — Đúng ${ok} / ${tot} câu. Hai phần Dịch câu do giáo viên chấm riêng.`;
   document.getElementById('s-time').textContent='\u23f1 Tổng thời gian làm bài: '+getTimeStr();
   const sections=[
     ['1. Trắc nghiệm','\uD83D\uDCDD',p1ok,p1tot],
     ['2. Nối từ',     '\uD83D\uDD17',p2ok,p2tot],
     ['3. Điền từ',    '\u270F\uFE0F',p3ok,p3tot],
     ['4. Hội thoại',  '\uD83D\uDCAC',p4ok,p4tot],
-    ['5. Tìm lỗi sai', '\uD83D\uDD0D',p5ok,p5tot],
+    ['5. Sắp xếp câu', '\uD83D\uDD0D',p5ok,p5tot],
   ];
   let bhtml='<div class="score-breakdown-title">\uD83D\uDCCA Chi tiết từng phần</div>';
   sections.forEach(([name,icon,o,t])=>{
@@ -1407,16 +1225,19 @@ function calcScore() {
     bhtml+=`<div class="score-row"><div class="score-row-label">${icon} ${name}</div><div class="score-bar-mini"><div class="score-bar-fill" style="width:${p}%;background:${c}"></div></div><div class="score-row-val" style="color:${c}">${o}/${t} <span style="font-size:11px;opacity:.8">(${p}%)</span></div></div>`;
   });
   bhtml+=`<div class="score-row"><div class="score-row-label">\uD83C\uDFAF Tổng cộng (5 phần)</div><div class="score-bar-mini"><div class="score-bar-fill" style="width:${pct}%"></div></div><div class="score-row-val">${ok}/${tot} <span style="font-size:11px;opacity:.7">(${pct}%)</span></div></div>`;
-  bhtml+=`<div class="score-row"><div class="score-row-label">\u270D\uFE0F 6. Dịch câu</div><div class="score-bar-mini"><div class="score-bar-fill" style="width:${p6tot>0?Math.round(p6answered/p6tot*100):0}%;background:#6366F1"></div></div><div class="score-row-val" style="color:#6366F1">${p6answered}/${p6tot} đã nộp <span style="font-size:11px;opacity:.8">(giáo viên chấm)</span></div></div>`;
+  bhtml+=`<div class="score-row"><div class="score-row-label">\u270D\uFE0F 6. Dịch Việt–Trung</div><div class="score-bar-mini"><div class="score-bar-fill" style="width:${p6tot>0?Math.round(p6answered/p6tot*100):0}%;background:#6366F1"></div></div><div class="score-row-val" style="color:#6366F1">${p6answered}/${p6tot} đã nộp <span style="font-size:11px;opacity:.8">(giáo viên chấm)</span></div></div>`;
+  const p7tot=tvData.length, p7answered=tvData.filter((_,i)=>(tvAnswers[i]||'').trim()).length;
+  bhtml+=`<div class="score-row"><div class="score-row-label">✍️ 7. Dịch Trung–Việt</div><div class="score-bar-mini"><div class="score-bar-fill" style="width:${Math.round(p7answered/p7tot*100)}%;background:#6366F1"></div></div><div class="score-row-val" style="color:#6366F1">${p7answered}/${p7tot} đã làm <span style="font-size:11px;opacity:.8">(giáo viên chấm)</span></div></div>`;
   document.getElementById('s-breakdown').innerHTML=bhtml;
 
   const tips = [];
-  if(p1tot>0 && Math.round(p1ok/p1tot*100)<80) tips.push('\uD83D\uDCDD Trắc nghiệm: Ôn lại nghĩa các từ vựng về so sánh, xem phim và đi ăn nhà hàng trong phần Từ vựng.');
+  if(p1tot>0 && Math.round(p1ok/p1tot*100)<80) tips.push('\uD83D\uDCDD Trắc nghiệm: Ôn lại nghĩa các từ vựng về so sánh, vị trí và tình cảm trong phần Từ vựng.');
   if(p2ok<p2tot) tips.push('\uD83D\uDD17 Nối từ: Hãy lật hết thẻ từ vựng và đọc to nghĩa để ghi nhớ.');
-  if(p3tot>0 && Math.round(p3ok/p3tot*100)<80) tips.push('\u270F\uFE0F Điền từ: Chú ý cách dùng 比, 虽然, 但是, 记得, 花, 点, 左边, 右边 — các từ vựng và cấu trúc quan trọng của bài.');
+  if(p3tot>0 && Math.round(p3ok/p3tot*100)<80) tips.push('\u270F\uFE0F Điền từ: Chú ý cách dùng 比, 记得, 有意思, 虽然, 花, 点, 左边, 饭馆 — các từ vựng và cấu trúc quan trọng của bài.');
   if(p4tot>0 && Math.round(p4ok/p4tot*100)<80) tips.push('\uD83D\uDCAC Hội thoại: Nghe lại hội thoại nhiều lần (bấm 🔊 từng câu hoặc nghe toàn bộ) và chú ý ngữ cảnh từng câu.');
-  if(p5tot>0 && Math.round(p5ok/p5tot*100)<80) tips.push('\uD83D\uDD0D Tìm lỗi sai: Ôn lại vị trí đúng của các từ trong bài — 比 (A + 比 + B + tính từ, tính từ đứng cuối câu), 虽然 (đứng đầu mệnh đề nhượng bộ, cặp với 但是), 记得/点/花了/在 (động từ, tân ngữ đứng ngay sau nó, không đặt ở cuối câu), 很 + 有意思 (phó từ mức độ đứng trước tính từ).');
+  if(p5tot>0 && Math.round(p5ok/p5tot*100)<80) tips.push('\uD83D\uDD0D Sắp xếp câu: Ôn lại trật tự từ trong câu tiếng Trung.');
   if(p6answered<p6tot) tips.push('\u270D\uFE0F Dịch câu: Bạn còn ' + (p6tot-p6answered) + ' câu chưa nộp — hãy hoàn thành trước khi lên lớp nhé.');
+  if(p7answered<p7tot) tips.push('✍️ Dịch Trung–Việt: Bạn còn ' + (p7tot-p7answered) + ' câu chưa làm.');
   const tipsEl = document.getElementById('s-tips');
   if(tips.length===0){
     tipsEl.innerHTML = '\uD83C\uDF1F <strong>Tuyệt vời!</strong> Bạn đã nắm vững tất cả các phần. Sẵn sàng học bài tiếp theo rồi! \uD83D\uDE80';
@@ -1438,6 +1259,7 @@ buildWB(); buildFill();
 buildDlg();
 buildErr();
 buildSentences();
+buildTV();
 upProg();
 </script>
 </body>
