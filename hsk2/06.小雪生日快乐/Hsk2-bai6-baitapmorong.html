@@ -360,6 +360,11 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
 .type-submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(124,58,237,.4)}
 .type-reset-btn{padding:10px 22px;background:transparent;color:var(--text2);border:2px solid rgba(0,0,0,.1);border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s;}
 .type-reset-btn:hover{background:#F3F4F6}
+.wo-vn{font-weight:700;margin-bottom:10px;color:#3B1F6B}
+.wo-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.err-sentence{gap:8px}
+.wo-chip{font-family:'Noto Serif SC',serif;font-size:17px;color:#3B1F6B;background:#fff;border:1.5px solid #C4B5FD;border-radius:9px;padding:6px 12px;cursor:pointer}
+.wo-check-btn{background:#7C4DFF;color:#fff;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;margin-right:8px}
 </style>
 </head>
 <body>
@@ -373,7 +378,7 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
   <div class="hero-lesson">Bài 6</div>
   <div class="hero-title-zh">小雪，生日快乐！</div>
   <div class="hero-title">Chúc mừng sinh nhật Tiểu Tuyết!<span class="blink-cursor"></span></div>
-  <div class="hero-sub">Chủ đề: Tiệc sinh nhật (生日/蛋糕/快乐/过生日) · Vẽ tranh & quà tặng (画/画笔/打开) · Tính từ miêu tả (长/舒服) · Món ăn (鱼/肉) · Trợ từ 地 và động từ 忘/床</div>
+  <div class="hero-sub">Chủ đề: Tiệc sinh nhật (生日/蛋糕/快乐/过生日) · Vẽ tranh & quà tặng (画/画笔/打开) · Tính từ miêu tả (长/舒服) · Món ăn (鱼/肉) · Trợ từ 地 · Động từ 忘 · Danh từ 床</div>
   <div class="hero-badges">
     <span class="hbadge">📚 HSK 2.0</span>
     <span class="hbadge">⏱ ~15 phút</span>
@@ -422,7 +427,7 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
       <span class="tab-dot"></span>4. Hội thoại
     </button>
     <button class="tab-btn" data-tab="p5" onclick="switchTab('p5',this)">
-      <span class="tab-dot"></span>5. Tìm lỗi sai
+      <span class="tab-dot"></span>5. Sắp xếp câu
     </button>
     <button class="tab-btn" data-tab="p6" onclick="switchTab('p6',this)">
       <span class="tab-dot"></span>6. Dịch Việt–Trung
@@ -516,9 +521,9 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
   <div class="tab-panel" id="panel-p5">
     <div class="sec-head">
       <div class="sec-num" style="background:#EDE9FE;color:#7C4DFF">5</div>
-      <div class="sec-title">Tìm lỗi sai trong câu</div>
+      <div class="sec-title">Sắp xếp từ thành câu hoàn chỉnh</div>
     </div>
-    <div class="sec-desc">Mỗi câu được chia thành các phần (A, B, C...), một trong số đó chứa lỗi sai. Nhấn vào phần bạn cho là sai. 🔍<br><span style="font-style:italic">Lưu ý: một số câu có thể chứa từ mới chưa học — hãy dựa vào ngữ pháp của câu (vị trí đúng của từ) để tìm lỗi sai, không cần hiểu hết nghĩa từng từ.</span></div>
+    <div class="sec-desc">Bấm lần lượt vào các từ để ghép thành câu đúng theo nghĩa tiếng Việt, rồi nhấn "Kiểm tra". Bấm vào từ đã chọn để bỏ ra. 🧩</div>
     <div id="wo-wrap"></div>
   </div>
 
@@ -720,66 +725,16 @@ const dlgQ = [
 
 const ERR_LETTERS = ['A','B','C','D','E','F','G','H'];
 const errData = [
-  {
-    segs: ['你', '带礼物', '别', '忘了。'],
-    ans: 3,
-    fix: '你别忘了带礼物。',
-    explain: '忘了 (quên rồi) là động từ, phải đứng ngay sau phó từ phủ định 别 (别忘了), tân ngữ 带礼物 đứng sau, không đặt 忘了 ở cuối câu.'
-  },
-  {
-    segs: ['妹妹', '画儿', '在', '画。'],
-    ans: 3,
-    fix: '妹妹在画画儿。',
-    explain: '画 (vẽ) là động từ chính, phải đứng ngay sau phó từ 在 (在画), tân ngữ 画儿 đứng ngay sau động từ, không đặt 画 ở cuối câu.'
-  },
-  {
-    segs: ['妈妈', '生日蛋糕', '给我买了', '一个。'],
-    ans: 3,
-    fix: '妈妈给我买了一个生日蛋糕。',
-    explain: '一个 (số từ + lượng từ) phải đứng ngay trước danh từ trung tâm 生日蛋糕 (一个生日蛋糕), không tách rời đặt ở cuối câu.'
-  },
-  {
-    segs: ['祝', '你', '快乐', '生日！'],
-    ans: 2,
-    fix: '祝你生日快乐！',
-    explain: '生日快乐 (chúc mừng sinh nhật) là cụm từ cố định, phải giữ đúng thứ tự 生日 trước, 快乐 sau, không đảo thành 快乐生日。'
-  },
-  {
-    segs: ['请', '帮我', '这个礼物', '打开。'],
-    ans: 3,
-    fix: '请帮我打开这个礼物。',
-    explain: '打开 (mở ra) là động từ, tân ngữ 这个礼物 phải đứng ngay sau nó (打开这个礼物), không đặt 打开 ở cuối câu.'
-  },
-  {
-    segs: ['很长', '她的', '头发', '。'],
-    ans: 0,
-    fix: '她的头发很长。',
-    explain: '很长 (rất dài) là vị ngữ tính từ, phải đứng sau chủ ngữ 她的头发, không đứng đầu câu.'
-  },
-  {
-    segs: ['肉', '我', '不太', '喜欢吃。'],
-    ans: 0,
-    fix: '我不太喜欢吃肉。',
-    explain: '肉 (thịt) là tân ngữ của động từ 吃, phải đứng sau 喜欢吃 (喜欢吃肉), không đứng đầu câu.'
-  },
-  {
-    segs: ['我们', '一起', '生日吧', '过。'],
-    ans: 3,
-    fix: '我们一起过生日吧。',
-    explain: '过 (trải qua, đón) là động từ chính, tân ngữ 生日 phải đứng ngay sau nó (过生日), không đặt 过 ở cuối câu.'
-  },
-  {
-    segs: ['地', '她', '高兴', '笑了。'],
-    ans: 0,
-    fix: '她高兴地笑了。',
-    explain: '地 phải đứng ngay sau trạng ngữ 高兴 và trước động từ 笑了 (高兴地笑了), không đứng đầu câu tách rời.'
-  },
-  {
-    segs: ['很舒服', '我的', '床', '。'],
-    ans: 0,
-    fix: '我的床很舒服。',
-    explain: '很舒服 (rất thoải mái) là vị ngữ tính từ, phải đứng sau chủ ngữ 我的床, không đứng đầu câu.'
-  },
+  {"words": ["你", "别", "忘了", "给", "妈妈", "买", "生日", "蛋糕"], "zh": "你别忘了给妈妈买生日蛋糕。", "vn": "Bạn đừng quên mua bánh sinh nhật cho mẹ.", "ans": 1},
+  {"words": ["爷爷", "这是", "给", "你", "的", "生日", "礼物"], "zh": "爷爷，这是给你的生日礼物。", "vn": "Ông ơi, đây là quà sinh nhật tặng ông.", "alt": ["这是给你的生日礼物爷爷"], "ans": 1},
+  {"words": ["她", "画", "的", "这条", "鱼", "很", "好看"], "zh": "她画的这条鱼很好看。", "vn": "Con cá cô ấy vẽ rất đẹp.", "alt": ["这条她画的鱼很好看"], "ans": 1},
+  {"words": ["打开", "礼物", "看看", "你", "喜欢", "不", "喜欢"], "zh": "打开礼物看看，你喜欢不喜欢？", "vn": "Mở quà ra xem đi, bạn có thích không?", "ans": 1},
+  {"words": ["我", "不", "喜欢", "吃", "肉", "只", "喜欢", "吃", "鱼"], "zh": "我不喜欢吃肉，只喜欢吃鱼。", "vn": "Tôi không thích ăn thịt, chỉ thích ăn cá.", "ans": 1},
+  {"words": ["这个", "房间", "的", "床", "很", "长", "也", "很", "舒服"], "zh": "这个房间的床很长，也很舒服。", "vn": "Giường của phòng này rất dài, cũng rất thoải mái.", "alt": ["这个房间的床很舒服也很长"], "ans": 1},
+  {"words": ["你", "今年", "想", "怎么", "过", "生日"], "zh": "你今年想怎么过生日？", "vn": "Năm nay bạn muốn đón sinh nhật thế nào?", "alt": ["今年你想怎么过生日", "生日你今年想怎么过"], "ans": 1},
+  {"words": ["我", "送", "弟弟", "一支", "画笔", "他", "很", "快乐"], "zh": "我送弟弟一支画笔，他很快乐。", "vn": "Tôi tặng em trai một cây cọ vẽ, em ấy rất vui.", "ans": 1},
+  {"words": ["那条", "鱼", "太", "大", "了", "我们", "吃", "不完"], "zh": "那条鱼太大了，我们吃不完。", "vn": "Con cá đó to quá, chúng ta ăn không hết.", "ans": 1},
+  {"words": ["爷爷", "高兴", "地", "打开", "了", "那个", "礼物"], "zh": "爷爷高兴地打开了那个礼物。", "vn": "Ông nội vui vẻ mở món quà đó.", "ans": 1}
 ];
 
 const sentData = [
@@ -1160,49 +1115,48 @@ function playDialogue(i) {
 }
 
 // TÌM LỖI SAI
+function errAnsArr(item) { return [item.ans]; }
+let woPick = errData.map(() => []), woOrder = [];
+const woClean = s => s.replace(/[\s，。？！、：“”]/g, '');
 function buildErr() {
   const wrap = document.getElementById('wo-wrap');
   wrap.innerHTML = '';
   errData.forEach((item, i) => {
+    const order = item.words.map((_, k) => k);
+    do { shuffle(order); } while (order.every((k, n) => k === n));
+    woOrder[i] = order;
     const card = document.createElement('div');
     card.className = 'wo-card';
-    card.id = 'err-card-' + i;
-    let html = `<div class="q-tag">Câu ${i+1}</div><div class="err-sentence" id="err-sent-${i}">`;
-    item.segs.forEach((seg, si) => {
-      html += `<span class="err-seg" onclick="selectErrSeg(${i},${si})"><span class="err-badge">${ERR_LETTERS[si]}</span>${seg}</span>`;
-    });
-    html += `</div>
-      <div class="wo-actions">
-        <button class="wo-reset-btn" onclick="resetErr(${i})">↺ Làm lại</button>
-      </div>
+    card.innerHTML = `<div class="q-tag">Câu ${i+1}</div><div class="wo-vn">${item.vn}</div>
+      <div class="err-sentence" id="wo-ans-${i}"></div><div class="wo-bank" id="wo-bank-${i}"></div>
+      <div class="wo-actions"><button class="wo-check-btn" onclick="checkWo(${i})">✔ Kiểm tra</button>
+      <button class="wo-reset-btn" onclick="resetErr(${i})">↺ Làm lại</button></div>
       <div class="wo-fb" id="err-fb-${i}"></div>`;
-    card.innerHTML = html;
     wrap.appendChild(card);
+    drawWo(i);
   });
 }
-function selectErrSeg(i, si) {
+function drawWo(i) {
+  const chip = (k, fn) => `<button type="button" class="wo-chip" onclick="${fn}(${i},${k})">${errData[i].words[k]}</button>`;
+  document.getElementById('wo-ans-' + i).innerHTML = woPick[i].map(k => chip(k, 'dropWo')).join('');
+  document.getElementById('wo-bank-' + i).innerHTML = woOrder[i].filter(k => !woPick[i].includes(k)).map(k => chip(k, 'pickWo')).join('');
+}
+function pickWo(i, k) { if(errAns[i] !== -1 || woPick[i].includes(k)) return; woPick[i].push(k); drawWo(i); }
+function dropWo(i, k) { if(errAns[i] !== -1) return; woPick[i] = woPick[i].filter(x => x !== k); drawWo(i); }
+function checkWo(i) {
   if(errAns[i] !== -1) return;
-  errAns[i] = si;
-  const sentEl = document.getElementById('err-sent-' + i);
-  const fb = document.getElementById('err-fb-' + i);
-  sentEl.querySelectorAll('.err-seg').forEach((el, k) => {
-    if(k === errData[i].ans) el.className = 'err-seg ok';
-    else if(k === si) el.className = 'err-seg no';
-    else el.className = 'err-seg';
-  });
+  const item = errData[i], fb = document.getElementById('err-fb-' + i);
+  if(woPick[i].length < item.words.length) { fb.style.color = '#92400E'; fb.textContent = 'Em hãy xếp hết các từ rồi mới kiểm tra nhé!'; return; }
+  const mine = woPick[i].map(k => item.words[k]).join('');
+  const ok = [item.words.join(''), ...(item.alt || [])].includes(mine);
+  errAns[i] = ok ? 1 : 0;
+  fb.style.color = ok ? '#065F46' : '#991B1B';
+  fb.innerHTML = (ok ? '\u2705 Chính xác! ' : '\u274c Chưa đúng! Đáp án: ') + '<span style="font-family:\'Noto Serif SC\',serif">' + (ok && mine !== item.words.join('') ? mine : item.zh) + '</span>'
+    + (!ok && item.alt ? '<br>Cũng đúng: ' + item.alt.join(' / ') : '');
   upProg();
-  if(si === errData[i].ans) {
-    fb.innerHTML = '\u2705 Chính xác! Câu đúng: <span style="font-family:\'Noto Serif SC\',serif">' + errData[i].fix + '</span><br>' + errData[i].explain;
-    fb.style.color = '#065F46';
-  } else {
-    fb.innerHTML = '\u274c Chưa đúng! Lỗi nằm ở phần ' + ERR_LETTERS[errData[i].ans] + '. Câu đúng: <span style="font-family:\'Noto Serif SC\',serif">' + errData[i].fix + '</span><br>' + errData[i].explain;
-    fb.style.color = '#991B1B';
-  }
 }
 function resetErr(i) {
-  errAns[i] = -1;
-  const sentEl = document.getElementById('err-sent-' + i);
-  sentEl.querySelectorAll('.err-seg').forEach(el => el.className = 'err-seg');
+  errAns[i] = -1; woPick[i] = []; drawWo(i);
   document.getElementById('err-fb-' + i).innerHTML = '';
   upProg();
 }
@@ -1367,7 +1321,7 @@ function calcScore() {
     ['2. Nối từ',     '\uD83D\uDD17',p2ok,p2tot],
     ['3. Điền từ',    '\u270F\uFE0F',p3ok,p3tot],
     ['4. Hội thoại',  '\uD83D\uDCAC',p4ok,p4tot],
-    ['5. Tìm lỗi sai', '\uD83D\uDD0D',p5ok,p5tot],
+    ['5. Sắp xếp câu', '\uD83D\uDD0D',p5ok,p5tot],
   ];
   let bhtml='<div class="score-breakdown-title">\uD83D\uDCCA Chi tiết từng phần</div>';
   sections.forEach(([name,icon,o,t])=>{
@@ -1386,7 +1340,7 @@ function calcScore() {
   if(p2ok<p2tot) tips.push('\uD83D\uDD17 Nối từ: Hãy lật hết thẻ từ vựng và đọc to nghĩa để ghi nhớ.');
   if(p3tot>0 && Math.round(p3ok/p3tot*100)<80) tips.push('\u270F\uFE0F Điền từ: Chú ý cách dùng 忘, 画, 过, 长, 舒服, 打开, 地, 肉 — các từ vựng và cấu trúc quan trọng của bài.');
   if(p4tot>0 && Math.round(p4ok/p4tot*100)<80) tips.push('\uD83D\uDCAC Hội thoại: Nghe lại hội thoại nhiều lần (bấm 🔊 từng câu hoặc nghe toàn bộ) và chú ý ngữ cảnh từng câu.');
-  if(p5tot>0 && Math.round(p5ok/p5tot*100)<80) tips.push('\uD83D\uDD0D Tìm lỗi sai: Ôn lại vị trí đúng của các từ trong bài — 忘了 (đứng sau phó từ phủ định 别), 打开/过 (động từ, tân ngữ đứng ngay sau nó), 地 (đứng giữa trạng ngữ và động từ, không đứng đầu câu), 很长/很舒服 (vị ngữ tính từ đứng sau chủ ngữ, không đứng đầu câu), 生日快乐 (cụm từ cố định, giữ đúng thứ tự).');
+  if(p5tot>0 && Math.round(p5ok/p5tot*100)<80) tips.push('\uD83D\uDD0D Sắp xếp câu: Ôn lại trật tự từ trong câu tiếng Trung.');
   if(p6answered<p6tot) tips.push('\u270D\uFE0F Dịch câu: Bạn còn ' + (p6tot-p6answered) + ' câu chưa nộp — hãy hoàn thành trước khi lên lớp nhé.');
   if(p7answered<p7tot) tips.push('✍️ Dịch Trung–Việt: Bạn còn ' + (p7tot-p7answered) + ' câu chưa làm.');
   const tipsEl = document.getElementById('s-tips');
