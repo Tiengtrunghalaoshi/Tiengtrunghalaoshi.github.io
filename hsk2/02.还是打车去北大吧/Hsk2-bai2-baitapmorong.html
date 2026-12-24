@@ -377,7 +377,7 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
   <div class="hero-badges">
     <span class="hbadge">📚 HSK 2.0</span>
     <span class="hbadge">⏱ ~15 phút</span>
-    <span class="hbadge">🎯 6 phần</span>
+    <span class="hbadge">🎯 7 phần</span>
     <span class="hbadge">17 từ vựng</span>
   </div>
 </div>
@@ -425,7 +425,10 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
       <span class="tab-dot"></span>5. Tìm lỗi sai
     </button>
     <button class="tab-btn" data-tab="p6" onclick="switchTab('p6',this)">
-      <span class="tab-dot"></span>6. Dịch câu
+      <span class="tab-dot"></span>6. Dịch Việt–Trung
+    </button>
+    <button class="tab-btn" data-tab="p7" onclick="switchTab('p7',this)">
+      <span class="tab-dot"></span>7. Dịch Trung–Việt
     </button>
     <button class="tab-btn" data-tab="score" onclick="switchTab('score',this);calcScore()">
       <span class="tab-dot"></span>🏆 Tổng điểm
@@ -523,7 +526,7 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
   <div class="tab-panel" id="panel-p6">
     <div class="sec-head">
       <div class="sec-num" style="background:#CFFAFE;color:#0891B2">6</div>
-      <div class="sec-title">Dịch câu sang tiếng Trung</div>
+      <div class="sec-title">Dịch câu Việt → Trung</div>
     </div>
     <div class="sec-desc">Nhập câu dịch tiếng Trung vào ô rồi nhấn "Nộp bài dịch câu". Giáo viên sẽ chữa trực tiếp trên lớp, không hiện đáp án đúng/sai ở đây nhé! ✍️</div>
     <div id="sent-wrap"></div>
@@ -534,13 +537,28 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
     <div id="sent-result" style="margin-top:14px"></div>
   </div>
 
+  <!-- TAB: P7 -->
+  <div class="tab-panel" id="panel-p7">
+    <div class="sec-head">
+      <div class="sec-num" style="background:#CFFAFE;color:#0891B2">7</div>
+      <div class="sec-title">Dịch câu Trung → Việt</div>
+    </div>
+    <div class="sec-desc">Đọc câu tiếng Trung, nhập bản dịch tiếng Việt rồi nhấn "Nộp bài". Nộp xong sẽ hiện đáp án tham khảo (dịch khác câu chữ mà đúng ý vẫn được). ✍️</div>
+    <div id="tv-wrap"></div>
+    <div class="type-actions" style="margin-top:14px">
+      <button class="type-submit-btn" onclick="submitTV()">📤 Nộp bài dịch Trung–Việt</button>
+      <button class="type-reset-btn" onclick="buildTV()">↺ Làm lại</button>
+    </div>
+    <div id="tv-result" style="margin-top:14px"></div>
+  </div>
+
   <!-- TAB: SCORE -->
   <div class="tab-panel" id="panel-score">
     <div class="sec-head">
       <div class="sec-num" style="background:#FEF9C3;color:#CA8A04">🏆</div>
       <div class="sec-title">Tổng kết điểm số</div>
     </div>
-    <div class="sec-desc">Kết quả tổng hợp toàn bộ 6 phần bài tập của bạn! 🎯</div>
+    <div class="sec-desc">Kết quả tổng hợp toàn bộ 7 phần bài tập của bạn! 🎯</div>
     <button class="submit-btn" id="score-calc-btn" onclick="calcScore()">🎯 Xem điểm tổng kết</button>
     <div class="score-wrap" id="score-wrap">
       <div class="score-top">
@@ -637,7 +655,7 @@ const mcQ = [
   {img:'🚕', q:'"Gọi xe, bắt taxi" tiếng Trung là?',
    opts:['打车','开车','坐车'], ans:0},
   {img:'🤷', q:'Trong câu "我们还是坐公交车吧", 还是 nghĩa là gì?',
-   opts:['Vẫn là','Vẫn, tốt hơn là (đề nghị lựa chọn)','Cũng là'], ans:1},
+   opts:['Đã từng','Vẫn, tốt hơn là (đề nghị lựa chọn)','Cũng là'], ans:1},
   {img:'🎓', q:'"Đại học Bắc Kinh" tiếng Trung là?',
    opts:['北京大学','北京烤鸭','北京教室'], ans:0},
   {img:'🔢', q:'"Vạn" (10.000) tiếng Trung là?',
@@ -698,7 +716,7 @@ const dlgQ = [
       {n:'学生', s:'r', t:'谢谢老师！'},
     ],
     q:'老师让新学生做什么？',
-    opts:['过来坐这间教室','去车站','去打车'],
+    opts:['过来坐在这间教室里','去车站','去打车'],
     ans:0
   },
 ];
@@ -768,166 +786,49 @@ const errData = [
 ];
 
 const sentData = [
-  {
-    vn: 'Nhà tôi cách trường rất xa, cho nên mỗi ngày tôi phải ngồi xe bus đi học.',
-    zh: ['我家离学校很远，所以我每天都要坐公交车上学。'],
-    words: [
-      {zh:'我家',   vn:'nhà tôi'},
-      {zh:'离',     vn:'cách'},
-      {zh:'学校',   vn:'trường'},
-      {zh:'很远',   vn:'rất xa'},
-      {zh:'，',     vn:''},
-      {zh:'所以',   vn:'cho nên'},
-      {zh:'我',     vn:'tôi'},
-      {zh:'每天',   vn:'mỗi ngày'},
-      {zh:'都要',   vn:'đều phải'},
-      {zh:'坐',     vn:'ngồi'},
-      {zh:'公交车', vn:'xe bus'},
-      {zh:'上学',   vn:'đi học'},
-      {zh:'。',     vn:''},
-    ],
-    note: '离 + địa điểm + xa/gần diễn tả khoảng cách; 所以 dùng để nối kết quả với nguyên nhân đã nêu trước đó.'
-  },
-  {
-    vn: 'Bến xe xa quá, chúng ta bắt taxi đi đi.',
-    zh: ['车站太远了，我们打车去吧。'],
-    words: [
-      {zh:'车站',   vn:'bến xe'},
-      {zh:'太远了', vn:'xa quá'},
-      {zh:'，',     vn:''},
-      {zh:'我们',   vn:'chúng ta'},
-      {zh:'打车',   vn:'bắt taxi'},
-      {zh:'去吧',   vn:'đi đi'},
-      {zh:'。',     vn:''},
-    ],
-    note: '太...了 = quá...(nhấn mạnh mức độ); 去吧 dùng để rủ/đề nghị làm gì.'
-  },
-  {
-    vn: 'Tôi uống cafe, bạn muốn uống cafe hay trà sữa?',
-    zh: ['我喝咖啡，你想喝咖啡还是奶茶？'],
-    words: [
-      {zh:'我',     vn:'tôi'},
-      {zh:'喝',     vn:'uống'},
-      {zh:'咖啡',   vn:'cafe'},
-      {zh:'，',     vn:''},
-      {zh:'你',     vn:'bạn'},
-      {zh:'想',     vn:'muốn'},
-      {zh:'喝',     vn:'uống'},
-      {zh:'咖啡',   vn:'cafe'},
-      {zh:'还是',   vn:'hay'},
-      {zh:'奶茶',   vn:'trà sữa'},
-      {zh:'？',     vn:''},
-    ],
-    note: 'A + 还是 + B = A hay B, dùng trong câu hỏi lựa chọn.'
-  },
-  {
-    vn: 'Tuy cô ấy không có tiền, nhưng cô ấy rất thích đi du lịch.',
-    zh: ['虽然她没有钱，但是很喜欢旅游。', '她虽然没有钱，但是很喜欢旅游。', '虽然她没有钱，但是她很喜欢旅游。'],
-    new_words: '虽然 (Suīrán) - tuy',
-    words: [
-      {zh:'虽然',   vn:'tuy'},
-      {zh:'她',     vn:'cô ấy'},
-      {zh:'没有钱', vn:'không có tiền'},
-      {zh:'，',     vn:''},
-      {zh:'但是',   vn:'nhưng'},
-      {zh:'她',     vn:'cô ấy'},
-      {zh:'很喜欢', vn:'rất thích'},
-      {zh:'旅游',   vn:'đi du lịch'},
-      {zh:'。',     vn:''},
-    ],
-    note: '虽然...但是... = tuy...nhưng..., dùng để nối hai vế câu tương phản. Có thể đặt 虽然 trước hoặc sau chủ ngữ đều được (虽然她... hoặc 她虽然...).'
-  },
-  {
-    vn: 'Bộ quần áo này đẹp quá đi mất!',
-    zh: ['这件衣服太漂亮了！'],
-    words: [
-      {zh:'这件',   vn:'bộ này'},
-      {zh:'衣服',   vn:'quần áo'},
-      {zh:'太漂亮了', vn:'đẹp quá'},
-      {zh:'！',     vn:''},
-    ],
-    note: '太 + tính từ + 了 = quá...(dùng trong câu cảm thán nhấn mạnh mức độ).'
-  },
-  {
-    vn: 'Tên của cuốn sách đó là gì vậy? Bạn biết không?',
-    zh: ['那本书叫什么名字？你知道吗？'],
-    words: [
-      {zh:'那本书', vn:'cuốn sách đó'},
-      {zh:'叫什么名字', vn:'tên là gì'},
-      {zh:'？',     vn:''},
-      {zh:'你',     vn:'bạn'},
-      {zh:'知道',   vn:'biết'},
-      {zh:'吗',     vn:'không'},
-      {zh:'？',     vn:''},
-    ],
-    note: '叫什么名字 = tên là gì, dùng để hỏi tên người/vật.'
-  },
-  {
-    vn: 'Bố mẹ tôi làm việc ở nước ngoài. Tôi rất nhớ bọn họ.',
-    zh: ['我爸爸妈妈在国外工作，我很想他们。'],
-    words: [
-      {zh:'我爸爸妈妈', vn:'bố mẹ tôi'},
-      {zh:'在国外', vn:'ở nước ngoài'},
-      {zh:'工作',   vn:'làm việc'},
-      {zh:'，',     vn:''},
-      {zh:'我',     vn:'tôi'},
-      {zh:'很想',   vn:'rất nhớ'},
-      {zh:'他们',   vn:'bọn họ'},
-      {zh:'。',     vn:''},
-    ],
-    note: '在 + địa điểm + động từ = làm gì ở đâu; 想 trong câu này mang nghĩa "nhớ" (nhớ người).'
-  },
-  {
-    vn: 'Hôm nay em không lái xe (ô tô), anh tới đón em được không?',
-    zh: ['今天我没开车，你可以来接我吗？'],
-    words: [
-      {zh:'今天',   vn:'hôm nay'},
-      {zh:'我',     vn:'em'},
-      {zh:'没开车', vn:'không lái xe'},
-      {zh:'，',     vn:''},
-      {zh:'你',     vn:'anh'},
-      {zh:'可以',   vn:'có thể'},
-      {zh:'来',     vn:'tới'},
-      {zh:'接',     vn:'đón'},
-      {zh:'我',     vn:'em'},
-      {zh:'吗',     vn:'được không'},
-      {zh:'？',     vn:''},
-    ],
-    note: '没 + động từ = phủ định một hành động đã/đang xảy ra; 可以 + động từ = có thể làm gì (dùng khi nhờ vả).'
-  },
-  {
-    vn: 'Trong phòng học này có 10 học sinh nam và 12 học sinh nữ.',
-    zh: ['这间教室里有十个男学生和十二个女学生。'],
-    words: [
-      {zh:'这间',   vn:'này (lượng từ phòng)'},
-      {zh:'教室里', vn:'trong phòng học'},
-      {zh:'有',     vn:'có'},
-      {zh:'十个',   vn:'mười'},
-      {zh:'男学生', vn:'học sinh nam'},
-      {zh:'和',     vn:'và'},
-      {zh:'十二个', vn:'mười hai'},
-      {zh:'女学生', vn:'học sinh nữ'},
-      {zh:'。',     vn:''},
-    ],
-    note: '教室里 = trong phòng học (里 chỉ vị trí bên trong); lượng từ 个 dùng cho người khi đếm số lượng.'
-  },
-  {
-    vn: 'Bạn mua mấy vé xem phim rồi?',
-    zh: ['你买了几张电影票？'],
-    words: [
-      {zh:'你',     vn:'bạn'},
-      {zh:'买了',   vn:'đã mua'},
-      {zh:'几张',   vn:'mấy'},
-      {zh:'电影票', vn:'vé xem phim'},
-      {zh:'？',     vn:''},
-    ],
-    note: '几 + lượng từ + danh từ = hỏi số lượng nhỏ; 张 là lượng từ dùng cho vé/tờ giấy.'
-  },
+  {"vn": "Trạm xe buýt ở hơi xa, chúng ta ngồi taxi đi nhé."},
+  {"vn": "Ngày mai bạn đi xe buýt hay bắt taxi đến trường?"},
+  {"vn": "Bây giờ trên mạng có rất nhiều người nước ngoài đang học tiếng Trung."},
+  {"vn": "Đại học Bắc Kinh rất đẹp, có mấy vạn sinh viên học ở đó."},
+  {"vn": "Phòng học của chúng tôi không lớn, nhưng rất đẹp."},
+  {"vn": "Trời đang mưa to, hôm nay bạn đừng qua đây nữa."},
+  {"vn": "Tôi đã mua vé trên mạng rồi, bạn không cần mua nữa."},
+  {"vn": "Xin hỏi, căn phòng này là của ai, bên trong có người không?"},
+  {"vn": "A, xe buýt đến rồi, chúng ta mau lên xe thôi!"},
+  {"vn": "Ngại quá, tôi không có vé, có thể mua ở đây không?"},
+];
+
+const tvData = [
+  {"zh": "网上的东西很便宜，但是我不想买。", "py": "Wǎng shàng de dōng xī hěn pián yi, dàn shì wǒ bù xiǎng mǎi.", "vn": "Đồ trên mạng rất rẻ, nhưng tôi không muốn mua."},
+  {"zh": "我们学校的外国学生有一万名。", "py": "Wǒ men xué xiào de wài guó xué shēng yǒu yī wàn míng.", "vn": "Trường chúng tôi có một vạn sinh viên nước ngoài."},
+  {"zh": "你打车过来还是坐公交车过来？", "py": "Nǐ dǎ chē guò lái hái shì zuò gōng jiāo chē guò lái?", "vn": "Bạn bắt taxi qua hay đi xe buýt qua?"},
+  {"zh": "啊，这间教室真大！", "py": "A, zhè jiān jiào shì zhēn dà!", "vn": "A, phòng học này rộng thật!"},
+  {"zh": "车站很远，我们打车吧。", "py": "Chē zhàn hěn yuǎn, wǒ men dǎ chē ba.", "vn": "Trạm xe rất xa, chúng ta bắt taxi đi."},
+  {"zh": "北京大学的学生都很好。", "py": "Běi Jīng dà xué de xué shēng dōu hěn hǎo.", "vn": "Sinh viên Đại học Bắc Kinh đều rất giỏi."},
+  {"zh": "你别给我打电话，我在上课呢。", "py": "Nǐ bié gěi wǒ dǎ diàn huà, wǒ zài shàng kè ne.", "vn": "Bạn đừng gọi cho tôi, tôi đang học."},
+  {"zh": "我有票，但是他没有。", "py": "Wǒ yǒu piào, dàn shì tā méi yǒu.", "vn": "Tôi có vé, nhưng anh ấy không có."},
+  {"zh": "房间里没有人，你明天再来吧。", "py": "Fáng jiān lǐ méi yǒu rén, nǐ míng tiān zài lái ba.", "vn": "Trong phòng không có ai, mai bạn lại đến nhé."},
+  {"zh": "网上有很多外国电影。", "py": "Wǎng shàng yǒu hěn duō wài guó diàn yǐng.", "vn": "Trên mạng có rất nhiều phim nước ngoài."},
 ];
 
 let sentAnswers = {};
 let sentSubmitted = false;
-const sentExplain = sentData.map(d => d.words);
+let tvAnswers = {};
+
+// XÁO TRỘN ĐÁP ÁN (mỗi lần mở trang một thứ tự mới)
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+[...mcQ, ...dlgQ].forEach(item => {
+  const right = item.opts[item.ans];
+  shuffle(item.opts);
+  item.ans = item.opts.indexOf(right);
+});
+shuffle(fillWords);
 
 // STATE
 let errAns = new Array(errData.length).fill(-1);
@@ -940,7 +841,7 @@ let selChip = null;
 // PROGRESS
 function upProg() {
   let n = 0;
-  const tot = mcQ.length + matchZH.length + fillRows.length + dlgQ.length + errData.length + sentData.length;
+  const tot = mcQ.length + matchZH.length + fillRows.length + dlgQ.length + errData.length + sentData.length + tvData.length;
   mcAns.forEach(a => { if(a >= 0) n++ });
   dlgAns.forEach(a => { if(a >= 0) n++ });
   n += mState.done.size;
@@ -949,6 +850,7 @@ function upProg() {
   sentData.forEach((item, i) => {
     if((sentAnswers[i] || '').trim()) n++;
   });
+  tvData.forEach((_, i) => { if((tvAnswers[i] || '').trim()) n++; });
   const p = Math.round(n / tot * 100);
   document.getElementById('prog').style.width = p + '%';
   document.getElementById('prog-lbl').textContent = n + ' / ' + tot;
@@ -1396,7 +1298,47 @@ function submitSentences() {
   sentSubmitted = true;
   document.getElementById('sent-result').scrollIntoView({behavior:'smooth'});
 }
-function resetSentences() { buildSentences(); }
+function resetSentences() { buildSentences(); document.getElementById('sent-result').innerHTML = ''; upProg(); }
+
+function refBox(html) {
+  return '<div style="margin-top:6px;background:#FFF7ED;border:2px solid #FED7AA;border-radius:10px;padding:8px 12px;font-weight:600;color:#7C2D12">📌 Đáp án tham khảo:<br>' + html + '</div>';
+}
+
+// DỊCH TRUNG → VIỆT
+function buildTV() {
+  const wrap = document.getElementById('tv-wrap');
+  wrap.innerHTML = ''; tvAnswers = {};
+  document.getElementById('tv-result').innerHTML = '';
+  tvData.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'sent-card';
+    card.innerHTML = `
+      <div class="sent-num">Câu ${i+1}</div>
+      <div class="sent-vn" style="font-family:'Noto Serif SC',serif">${item.zh}</div>
+      ${item.new_words ? '<div style="font-size:12px;color:#b45309;background:#fef3c7;border-radius:6px;padding:4px 8px;margin-bottom:6px;display:inline-block">🆕 ' + item.new_words + '</div>' : ''}
+      <div class="sent-input-row">
+        <input class="sent-input" id="ti-${i}" type="text" placeholder="Nhập bản dịch tiếng Việt..." autocomplete="off">
+      </div>
+      <div class="sent-fb" id="tf-${i}"></div>`;
+    wrap.appendChild(card);
+    document.getElementById('ti-'+i).addEventListener('input', e => { tvAnswers[i] = e.target.value; upProg(); });
+  });
+  upProg();
+}
+function submitTV() {
+  let answered = 0;
+  tvData.forEach((item, i) => {
+    const val = document.getElementById('ti-'+i).value.trim();
+    tvAnswers[i] = val;
+    if(val) answered++;
+    const fb = document.getElementById('tf-'+i);
+    fb.textContent = val ? '📥 Đã nộp.' : '⚠️ Bạn chưa nhập câu này.';
+    fb.insertAdjacentHTML('beforeend', refBox(item.vn + '<br><span style="font-size:12px;opacity:.8">' + item.py + '</span>'));
+  });
+  upProg();
+  document.getElementById('tv-result').innerHTML = `<div class="sent-score-bar"><div class="sent-score-circle">${answered}/${tvData.length}</div><div><div class="sent-score-text">📤 Đã nộp bài dịch Trung–Việt!</div><div class="sent-score-sub">Đối chiếu với đáp án tham khảo, giáo viên sẽ chữa trên lớp.</div></div></div>`;
+  document.getElementById('tv-result').scrollIntoView({behavior:'smooth'});
+}
 
 // SCORE
 function calcScore() {
@@ -1425,7 +1367,7 @@ function calcScore() {
   const emoji=pct>=90?'\uD83C\uDFC6':pct>=75?'\uD83C\uDF8A':pct>=60?'\uD83D\uDC4D':'\uD83D\uDCAA';
   const msg=pct>=90?'Xuất sắc! Em học rất tốt!':pct>=75?'Khá giỏi! Ôn thêm một chút nhé!':pct>=60?'Trung bình. Cần ôn lại một số phần!':'Cố gắng lên! Xem lại đáp án nhé!';
   document.getElementById('s-val').innerHTML=`${emoji} ${msg} <span class="grade-badge grade-${grade}">Loại ${grade} — ${gradeLabel}</span>`;
-  document.getElementById('s-sub').textContent=`Tổng điểm (5 phần đầu): ${pct}% — Đúng ${ok} / ${tot} câu. Phần Dịch câu do giáo viên chấm riêng.`;
+  document.getElementById('s-sub').textContent=`Tổng điểm (5 phần đầu): ${pct}% — Đúng ${ok} / ${tot} câu. Hai phần Dịch câu do giáo viên chấm riêng.`;
   document.getElementById('s-time').textContent='\u23f1 Tổng thời gian làm bài: '+getTimeStr();
   const sections=[
     ['1. Trắc nghiệm','\uD83D\uDCDD',p1ok,p1tot],
@@ -1441,7 +1383,9 @@ function calcScore() {
     bhtml+=`<div class="score-row"><div class="score-row-label">${icon} ${name}</div><div class="score-bar-mini"><div class="score-bar-fill" style="width:${p}%;background:${c}"></div></div><div class="score-row-val" style="color:${c}">${o}/${t} <span style="font-size:11px;opacity:.8">(${p}%)</span></div></div>`;
   });
   bhtml+=`<div class="score-row"><div class="score-row-label">\uD83C\uDFAF Tổng cộng (5 phần)</div><div class="score-bar-mini"><div class="score-bar-fill" style="width:${pct}%"></div></div><div class="score-row-val">${ok}/${tot} <span style="font-size:11px;opacity:.7">(${pct}%)</span></div></div>`;
-  bhtml+=`<div class="score-row"><div class="score-row-label">\u270D\uFE0F 6. Dịch câu</div><div class="score-bar-mini"><div class="score-bar-fill" style="width:${p6tot>0?Math.round(p6answered/p6tot*100):0}%;background:#6366F1"></div></div><div class="score-row-val" style="color:#6366F1">${p6answered}/${p6tot} đã nộp <span style="font-size:11px;opacity:.8">(giáo viên chấm)</span></div></div>`;
+  bhtml+=`<div class="score-row"><div class="score-row-label">\u270D\uFE0F 6. Dịch Việt–Trung</div><div class="score-bar-mini"><div class="score-bar-fill" style="width:${p6tot>0?Math.round(p6answered/p6tot*100):0}%;background:#6366F1"></div></div><div class="score-row-val" style="color:#6366F1">${p6answered}/${p6tot} đã nộp <span style="font-size:11px;opacity:.8">(giáo viên chấm)</span></div></div>`;
+  const p7tot=tvData.length, p7answered=tvData.filter((_,i)=>(tvAnswers[i]||'').trim()).length;
+  bhtml+=`<div class="score-row"><div class="score-row-label">✍️ 7. Dịch Trung–Việt</div><div class="score-bar-mini"><div class="score-bar-fill" style="width:${Math.round(p7answered/p7tot*100)}%;background:#6366F1"></div></div><div class="score-row-val" style="color:#6366F1">${p7answered}/${p7tot} đã làm <span style="font-size:11px;opacity:.8">(giáo viên chấm)</span></div></div>`;
   document.getElementById('s-breakdown').innerHTML=bhtml;
 
   const tips = [];
@@ -1451,6 +1395,7 @@ function calcScore() {
   if(p4tot>0 && Math.round(p4ok/p4tot*100)<80) tips.push('\uD83D\uDCAC Hội thoại: Nghe lại hội thoại nhiều lần (bấm 🔊 từng câu hoặc nghe toàn bộ) và chú ý ngữ cảnh từng câu.');
   if(p5tot>0 && Math.round(p5ok/p5tot*100)<80) tips.push('\uD83D\uDD0D Tìm lỗi sai: Ôn lại vị trí đúng của các từ chức năng — 但 (đầu vế câu sau), 还是 (sau chủ ngữ, trước động từ), 万/名 (sau số từ), 在网上 (trước động từ), 间 (giữa từ chỉ định và danh từ), 别 (trước động từ), 过来 (sau động từ + tân ngữ), 啊 (cuối câu), 打车去 (phương thức trước, 去 + địa điểm sau).');
   if(p6answered<p6tot) tips.push('\u270D\uFE0F Dịch câu: Bạn còn ' + (p6tot-p6answered) + ' câu chưa nộp — hãy hoàn thành trước khi lên lớp nhé.');
+  if(p7answered<p7tot) tips.push('✍️ Dịch Trung–Việt: Bạn còn ' + (p7tot-p7answered) + ' câu chưa làm.');
   const tipsEl = document.getElementById('s-tips');
   if(tips.length===0){
     tipsEl.innerHTML = '\uD83C\uDF1F <strong>Tuyệt vời!</strong> Bạn đã nắm vững tất cả các phần. Sẵn sàng học bài tiếp theo rồi! \uD83D\uDE80';
@@ -1472,6 +1417,7 @@ buildWB(); buildFill();
 buildDlg();
 buildErr();
 buildSentences();
+buildTV();
 upProg();
 </script>
 </body>
