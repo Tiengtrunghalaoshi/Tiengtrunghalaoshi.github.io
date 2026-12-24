@@ -358,6 +358,11 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
 .type-submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(124,58,237,.4)}
 .type-reset-btn{padding:10px 22px;background:transparent;color:var(--text2);border:2px solid rgba(0,0,0,.1);border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s;}
 .type-reset-btn:hover{background:#F3F4F6}
+.wo-vn{font-weight:700;margin-bottom:10px;color:#3B1F6B}
+.wo-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.err-sentence{gap:8px}
+.wo-chip{font-family:'Noto Serif SC',serif;font-size:17px;color:#3B1F6B;background:#fff;border:1.5px solid #C4B5FD;border-radius:9px;padding:6px 12px;cursor:pointer}
+.wo-check-btn{background:#7C4DFF;color:#fff;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;margin-right:8px}
 </style>
 </head>
 <body>
@@ -418,7 +423,7 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
       <span class="tab-dot"></span>4. Hội thoại
     </button>
     <button class="tab-btn" data-tab="p5" onclick="switchTab('p5',this)">
-      <span class="tab-dot"></span>5. Tìm lỗi sai
+      <span class="tab-dot"></span>5. Sắp xếp câu
     </button>
     <button class="tab-btn" data-tab="p6" onclick="switchTab('p6',this)">
       <span class="tab-dot"></span>6. Dịch Việt–Trung
@@ -512,9 +517,9 @@ body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);m
   <div class="tab-panel" id="panel-p5">
     <div class="sec-head">
       <div class="sec-num" style="background:#EDE9FE;color:#7C4DFF">5</div>
-      <div class="sec-title">Tìm lỗi sai trong câu</div>
+      <div class="sec-title">Sắp xếp từ thành câu hoàn chỉnh</div>
     </div>
-    <div class="sec-desc">Mỗi câu được chia thành các phần (A, B, C...), một trong số đó chứa lỗi sai. Nhấn vào phần bạn cho là sai. 🔍<br><span style="font-style:italic">Lưu ý: một số câu có thể chứa từ mới chưa học — hãy dựa vào ngữ pháp của câu (vị trí đúng của từ) để tìm lỗi sai, không cần hiểu hết nghĩa từng từ.</span></div>
+    <div class="sec-desc">Bấm lần lượt vào các từ để ghép thành câu đúng theo nghĩa tiếng Việt, rồi nhấn "Kiểm tra". Bấm vào từ đã chọn để bỏ ra. 🧩</div>
     <div id="wo-wrap"></div>
   </div>
 
@@ -717,66 +722,16 @@ const dlgQ = [
 
 const ERR_LETTERS = ['A','B','C','D','E','F','G','H'];
 const errData = [
-  {
-    segs: ['打得很好', '他', '篮球。'],
-    ans: 0,
-    fix: '他篮球打得很好。',
-    explain: '"V+O+V+得+bổ ngữ trình độ": 打得很好 (chơi giỏi) phải đứng sau chủ ngữ và tân ngữ 他篮球 (他篮球打得很好), không đặt ở đầu câu.'
-  },
-  {
-    segs: ['我们', '上课', '从八点', '开始。'],
-    ans: 1,
-    fix: '我们从八点开始上课。',
-    explain: '从八点开始 + động từ, tân ngữ 上课 phải đứng ngay sau 开始 (开始上课), không đặt ở giữa câu.'
-  },
-  {
-    segs: ['走', '请', '往前。'],
-    ans: 0,
-    fix: '请往前走。',
-    explain: '走 (đi) là động từ chính, phải đứng ở cuối câu sau 往前 (往前走), không đứng đầu câu.'
-  },
-  {
-    segs: ['踢足球', '我的爱好', '是。'],
-    ans: 0,
-    fix: '我的爱好是踢足球。',
-    explain: '踢足球 (đá bóng) là tân ngữ của 是, phải đứng ngay sau 是 (是踢足球), không đặt ở đầu câu.'
-  },
-  {
-    segs: ['开始了', '比赛', '马上就要。'],
-    ans: 0,
-    fix: '比赛马上就要开始了。',
-    explain: '开始了 (đã bắt đầu) là vị ngữ động từ, phải đứng ở cuối câu sau 马上就要 (马上就要开始了), không đặt ở đầu câu.'
-  },
-  {
-    segs: ['去游泳', '她', '每天下午。'],
-    ans: 0,
-    fix: '她每天下午去游泳。',
-    explain: '去游泳 (đi bơi) là vị ngữ động từ, phải đứng ở cuối câu sau trạng ngữ thời gian 每天下午 (每天下午去游泳), không đặt ở đầu câu.'
-  },
-  {
-    segs: ['弟弟', '足球', '很喜欢踢。'],
-    ans: 1,
-    fix: '弟弟很喜欢踢足球。',
-    explain: '足球 (bóng đá) là tân ngữ của 踢, phải đứng ngay sau 踢 (踢足球), không đặt ở giữa câu tách rời động từ.'
-  },
-  {
-    segs: ['对身体好', '多', '运动。'],
-    ans: 0,
-    fix: '多运动对身体好。',
-    explain: '对身体好 (tốt cho sức khỏe) là vị ngữ, phải đứng sau chủ ngữ 多运动 (多运动对身体好), không đứng đầu câu.'
-  },
-  {
-    segs: ['你', '打篮球', '会', '吗？'],
-    ans: 2,
-    fix: '你会打篮球吗？',
-    explain: 'Trợ động từ 会 (biết, có thể) phải đứng ngay trước động từ 打篮球 (你会打篮球), không đặt ở giữa tách rời động từ và tân ngữ.'
-  },
-  {
-    segs: ['跑步', '我', '每天早上。'],
-    ans: 0,
-    fix: '我每天早上跑步。',
-    explain: '跑步 (chạy bộ) là vị ngữ động từ, phải đứng ở cuối câu sau trạng ngữ thời gian 每天早上 (每天早上跑步), không đặt ở đầu câu.'
-  },
+  {"words": ["从", "这儿", "往", "前", "走", "就", "是", "我们", "学校"], "zh": "从这儿往前走就是我们学校。", "vn": "Từ đây đi thẳng là trường chúng tôi.", "ans": 1},
+  {"words": ["他", "每天", "早上", "跑步", "跑", "一个", "小时"], "zh": "他每天早上跑步跑一个小时。", "vn": "Sáng nào anh ấy cũng chạy bộ một tiếng.", "alt": ["每天早上他跑步跑一个小时"], "ans": 1},
+  {"words": ["我", "的", "爱好", "是", "跟", "朋友", "踢足球"], "zh": "我的爱好是跟朋友踢足球。", "vn": "Sở thích của tôi là đá bóng cùng bạn bè.", "alt": ["跟朋友踢足球是我的爱好"], "ans": 1},
+  {"words": ["你", "游泳", "游", "得", "真", "快"], "zh": "你游泳游得真快！", "vn": "Bạn bơi nhanh thật!", "ans": 1},
+  {"words": ["我们", "从", "下个", "星期", "开始", "运动", "吧"], "zh": "我们从下个星期开始运动吧。", "vn": "Chúng ta bắt đầu vận động từ tuần sau nhé.", "alt": ["从下个星期开始我们运动吧"], "ans": 1},
+  {"words": ["他", "篮球", "打", "得", "非常", "好", "大家", "都", "喜欢", "他"], "zh": "他篮球打得非常好，大家都喜欢他。", "vn": "Anh ấy chơi bóng rổ cực giỏi, mọi người đều thích anh ấy.", "alt": ["篮球他打得非常好大家都喜欢他"], "ans": 1},
+  {"words": ["下雨", "了", "我们", "别", "去", "打球", "了"], "zh": "下雨了，我们别去打球了。", "vn": "Mưa rồi, chúng ta đừng đi chơi bóng nữa.", "ans": 1},
+  {"words": ["你", "跑", "得", "太", "快", "了", "等等", "我"], "zh": "你跑得太快了，等等我！", "vn": "Bạn chạy nhanh quá, đợi tôi với!", "alt": ["等等我你跑得太快了"], "ans": 1},
+  {"words": ["足球", "比赛", "开始", "的", "时间", "是", "下午", "三点"], "zh": "足球比赛开始的时间是下午三点。", "vn": "Giờ bắt đầu trận bóng đá là ba giờ chiều.", "alt": ["下午三点是足球比赛开始的时间"], "ans": 1},
+  {"words": ["我", "弟弟", "喜欢", "踢球", "不", "喜欢", "游泳"], "zh": "我弟弟喜欢踢球，不喜欢游泳。", "vn": "Em trai tôi thích đá bóng, không thích bơi.", "alt": ["我弟弟不喜欢游泳喜欢踢球"], "ans": 1}
 ];
 
 const sentData = [
@@ -1157,49 +1112,48 @@ function playDialogue(i) {
 }
 
 // TÌM LỖI SAI
+function errAnsArr(item) { return [item.ans]; }
+let woPick = errData.map(() => []), woOrder = [];
+const woClean = s => s.replace(/[\s，。？！、：“”]/g, '');
 function buildErr() {
   const wrap = document.getElementById('wo-wrap');
   wrap.innerHTML = '';
   errData.forEach((item, i) => {
+    const order = item.words.map((_, k) => k);
+    do { shuffle(order); } while (order.every((k, n) => k === n));
+    woOrder[i] = order;
     const card = document.createElement('div');
     card.className = 'wo-card';
-    card.id = 'err-card-' + i;
-    let html = `<div class="q-tag">Câu ${i+1}</div><div class="err-sentence" id="err-sent-${i}">`;
-    item.segs.forEach((seg, si) => {
-      html += `<span class="err-seg" onclick="selectErrSeg(${i},${si})"><span class="err-badge">${ERR_LETTERS[si]}</span>${seg}</span>`;
-    });
-    html += `</div>
-      <div class="wo-actions">
-        <button class="wo-reset-btn" onclick="resetErr(${i})">↺ Làm lại</button>
-      </div>
+    card.innerHTML = `<div class="q-tag">Câu ${i+1}</div><div class="wo-vn">${item.vn}</div>
+      <div class="err-sentence" id="wo-ans-${i}"></div><div class="wo-bank" id="wo-bank-${i}"></div>
+      <div class="wo-actions"><button class="wo-check-btn" onclick="checkWo(${i})">✔ Kiểm tra</button>
+      <button class="wo-reset-btn" onclick="resetErr(${i})">↺ Làm lại</button></div>
       <div class="wo-fb" id="err-fb-${i}"></div>`;
-    card.innerHTML = html;
     wrap.appendChild(card);
+    drawWo(i);
   });
 }
-function selectErrSeg(i, si) {
+function drawWo(i) {
+  const chip = (k, fn) => `<button type="button" class="wo-chip" onclick="${fn}(${i},${k})">${errData[i].words[k]}</button>`;
+  document.getElementById('wo-ans-' + i).innerHTML = woPick[i].map(k => chip(k, 'dropWo')).join('');
+  document.getElementById('wo-bank-' + i).innerHTML = woOrder[i].filter(k => !woPick[i].includes(k)).map(k => chip(k, 'pickWo')).join('');
+}
+function pickWo(i, k) { if(errAns[i] !== -1 || woPick[i].includes(k)) return; woPick[i].push(k); drawWo(i); }
+function dropWo(i, k) { if(errAns[i] !== -1) return; woPick[i] = woPick[i].filter(x => x !== k); drawWo(i); }
+function checkWo(i) {
   if(errAns[i] !== -1) return;
-  errAns[i] = si;
-  const sentEl = document.getElementById('err-sent-' + i);
-  const fb = document.getElementById('err-fb-' + i);
-  sentEl.querySelectorAll('.err-seg').forEach((el, k) => {
-    if(k === errData[i].ans) el.className = 'err-seg ok';
-    else if(k === si) el.className = 'err-seg no';
-    else el.className = 'err-seg';
-  });
+  const item = errData[i], fb = document.getElementById('err-fb-' + i);
+  if(woPick[i].length < item.words.length) { fb.style.color = '#92400E'; fb.textContent = 'Em hãy xếp hết các từ rồi mới kiểm tra nhé!'; return; }
+  const mine = woPick[i].map(k => item.words[k]).join('');
+  const ok = [item.words.join(''), ...(item.alt || [])].includes(mine);
+  errAns[i] = ok ? 1 : 0;
+  fb.style.color = ok ? '#065F46' : '#991B1B';
+  fb.innerHTML = (ok ? '\u2705 Chính xác! ' : '\u274c Chưa đúng! Đáp án: ') + '<span style="font-family:\'Noto Serif SC\',serif">' + (ok && mine !== item.words.join('') ? mine : item.zh) + '</span>'
+    + (!ok && item.alt ? '<br>Cũng đúng: ' + item.alt.join(' / ') : '');
   upProg();
-  if(si === errData[i].ans) {
-    fb.innerHTML = '\u2705 Chính xác! Câu đúng: <span style="font-family:\'Noto Serif SC\',serif">' + errData[i].fix + '</span><br>' + errData[i].explain;
-    fb.style.color = '#065F46';
-  } else {
-    fb.innerHTML = '\u274c Chưa đúng! Lỗi nằm ở phần ' + ERR_LETTERS[errData[i].ans] + '. Câu đúng: <span style="font-family:\'Noto Serif SC\',serif">' + errData[i].fix + '</span><br>' + errData[i].explain;
-    fb.style.color = '#991B1B';
-  }
 }
 function resetErr(i) {
-  errAns[i] = -1;
-  const sentEl = document.getElementById('err-sent-' + i);
-  sentEl.querySelectorAll('.err-seg').forEach(el => el.className = 'err-seg');
+  errAns[i] = -1; woPick[i] = []; drawWo(i);
   document.getElementById('err-fb-' + i).innerHTML = '';
   upProg();
 }
@@ -1364,7 +1318,7 @@ function calcScore() {
     ['2. Nối từ',     '\uD83D\uDD17',p2ok,p2tot],
     ['3. Điền từ',    '\u270F\uFE0F',p3ok,p3tot],
     ['4. Hội thoại',  '\uD83D\uDCAC',p4ok,p4tot],
-    ['5. Tìm lỗi sai', '\uD83D\uDD0D',p5ok,p5tot],
+    ['5. Sắp xếp câu', '\uD83D\uDD0D',p5ok,p5tot],
   ];
   let bhtml='<div class="score-breakdown-title">\uD83D\uDCCA Chi tiết từng phần</div>';
   sections.forEach(([name,icon,o,t])=>{
@@ -1383,7 +1337,7 @@ function calcScore() {
   if(p2ok<p2tot) tips.push('\uD83D\uDD17 Nối từ: Hãy lật hết thẻ từ vựng và đọc to nghĩa để ghi nhớ.');
   if(p3tot>0 && Math.round(p3ok/p3tot*100)<80) tips.push('\u270F\uFE0F Điền từ: Chú ý cách dùng 从, 往, 得, 爱好, 开始, 游泳, 踢, 运动 — các từ vựng và cấu trúc quan trọng của bài.');
   if(p4tot>0 && Math.round(p4ok/p4tot*100)<80) tips.push('\uD83D\uDCAC Hội thoại: Nghe lại hội thoại nhiều lần (bấm 🔊 từng câu hoặc nghe toàn bộ) và chú ý ngữ cảnh từng câu.');
-  if(p5tot>0 && Math.round(p5ok/p5tot*100)<80) tips.push('\uD83D\uDD0D Tìm lỗi sai: Ôn lại vị trí đúng của các từ trong bài — 打得/游得 + bổ ngữ trình độ (đứng ngay sau động từ), 从...开始 (từ...bắt đầu), 往 + phương hướng + động từ chuyển động, 爱好 làm chủ ngữ hoặc tân ngữ sau 是, 会 + động từ (không tách rời động từ và tân ngữ).');
+  if(p5tot>0 && Math.round(p5ok/p5tot*100)<80) tips.push('\uD83D\uDD0D Sắp xếp câu: Ôn lại trật tự từ trong câu tiếng Trung.');
   if(p6answered<p6tot) tips.push('\u270D\uFE0F Dịch câu: Bạn còn ' + (p6tot-p6answered) + ' câu chưa nộp — hãy hoàn thành trước khi lên lớp nhé.');
   if(p7answered<p7tot) tips.push('✍️ Dịch Trung–Việt: Bạn còn ' + (p7tot-p7answered) + ' câu chưa làm.');
   const tipsEl = document.getElementById('s-tips');
